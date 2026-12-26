@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-A4161A.svg)](LICENSE)
 
 > **Passerelle mathématique et numérique entre les cours de Master 1 de Sorbonne Université** :
-> *Bases d'Analyse Fonctionnelle* (**MU4MA005**, Jean-Yves Chemin) et *Probabilités Approfondies* (**MU4MA011 / UM4MA311**, Thierry Lévy).
+> *Bases d'Analyse Fonctionnelle* (**UM4MA305**, CM d'Ayman Moussa ; polycopié de référence de Jean-Yves Chemin) et *Probabilités Approfondies* (**UM4MA311**, Thierry Lévy).
 
 Ce dépôt rassemble un **mémoire mathématique complet en LaTeX** ([`latex/main.pdf`](latex/main.pdf), 21 pages) et une **bibliothèque Python testée** (`src/approx_prob/`) accompagnée de **6 expériences numériques reproductibles** confrontant chaque théorème à des calculs exacts et des simulations.
 
@@ -18,7 +18,7 @@ En analyse fonctionnelle, les *approximations de l'unité* $(\varphi_\varepsilon
 
 Dès que $\varphi \ge 0$ vérifie $\int \varphi = 1$, la famille $\varphi_\varepsilon(x) = \varepsilon^{-d}\varphi(x/\varepsilon)$ est la loi de $\varepsilon Z$, et un pont structural complet relie les deux cours :
 
-| Chapitre | Cours d'Analyse Fonctionnelle (MU4MA005) | Cours de Probabilités Approfondies (MU4MA011) | Validation numérique (`summary.json`) |
+| Chapitre | Cours d'Analyse Fonctionnelle (UM4MA305) | Cours de Probabilités Approfondies (UM4MA311) | Validation numérique (`summary.json`) |
 | :--- | :--- | :--- | :--- |
 | **1. Suites régularisantes & $\delta_0$** | Thm. 5.4.5, Ex. 5.4.1 (Heaviside), non-fermeture faible-$\star$ de $L^1$ (pp. 104–108) | Convergence en loi $\varepsilon Z \to 0$, Slutsky, lemme de Scheffé et échec en $d_{\mathrm{TV}}$ | Pentes $L^p$ exactes $1/p \in \{1, \tfrac{1}{2}, \tfrac{1}{4}, 0\}$ ; $\|G_\varepsilon \star H - H\|_{L^1} = W_1 = \varepsilon\sqrt{2/\pi}$ |
 | **2. Vague vs étroite & Prokhorov** | Séparabilité de $C_0(\mathbb{R}^d)$, compacité faible-$\star$ (Thm. 3.3.4 / Banach–Alaoglu) | Convergence vague vs étroite, tension (*tightness*) et preuve complète de Prokhorov | Masse dans $[-4,4]$ à $n=30$ : tendue $0{,}9666$ vs fuite $0{,}5000$ et $\mathcal{N}(0,30)$ ($0{,}5348$) |
@@ -57,7 +57,7 @@ approx-unite-convergence-loi/
 ├── .github/workflows/ci.yml      # Intégration continue : pytest, expériences Python & build LaTeX
 ├── latex/
 │   ├── main.tex                  # Document maître (compatible pdflatex, xelatex, lualatex, tectonic)
-│   ├── main.pdf                  # Mémoire compilé (21 pages, 6 figures vectorielles, 14 références)
+│   ├── main.pdf                  # Mémoire compilé (21 pages, 6 figures vectorielles, 15 références)
 │   ├── references.bib            # Bibliographie académique complète
 │   └── sections/
 │       ├── 01_mollifiers_weak_star.tex
