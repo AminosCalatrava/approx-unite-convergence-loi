@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-A4161A.svg)](LICENSE)
 
 > **Passerelle mathématique et numérique entre les cours de Master 1 de Sorbonne Université** :
-> *Bases d'Analyse Fonctionnelle* (**UM4MA305**, CM d'Ayman Moussa ; polycopié de référence de Jean-Yves Chemin) et *Probabilités Approfondies* (**UM4MA311**, Thierry Lévy).
+> *Bases d'Analyse Fonctionnelle* et *Probabilités Approfondies*.
 
 Ce dépôt rassemble un **mémoire mathématique complet en LaTeX** ([`latex/main.pdf`](latex/main.pdf), 21 pages) et une **bibliothèque Python testée** (`src/approx_prob/`) accompagnée de **6 expériences numériques reproductibles** confrontant chaque théorème à des calculs exacts et des simulations.
 
