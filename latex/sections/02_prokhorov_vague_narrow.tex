@@ -1,0 +1,87 @@
+\section{Dualité faible-$\star$, convergence vague vs étroite et théorème de Prokhorov}
+\label{sec:prokhorov}
+
+Dans l'appendice~B de~\cite{levy2024}, la convergence en loi $X_n \lawconv X$ (ou $\mu_n \narrow \mu$) est définie par la convergence de $\int f\dd\mu_n \to \int f\dd\mu$ pour toute $f \in C_b(\R^d)$, tout en mentionnant qu'elle équivaut à tester sur $C_c(\R^d)$. Du point de vue de l'analyse fonctionnelle~\cite[Chap.~2--3]{chemin2017}, cette remarque cache une subtilité topologique majeure : $C_b(\R^d)$ n'est \emph{pas} séparable, alors que l'espace $C_0(\R^d) = \overline{C_c(\R^d)}^{\|\cdot\|_\infty}$ des fonctions continues tendant vers $0$ à l'infini \emph{est} séparable !
+
+\subsection{Compacité faible-$\star$ dans $C_0(\R^d)'$ et fuite de masse à l'infini}
+
+Par le théorème de Stone--Weierstrass~\cite[Thm.~2.5.2]{chemin2017} appliqué sur une suite exhaustive de compacts $[-k,k]^d$~\cite[Thm.~5.3.2]{chemin2017}, l'espace de Banach $(C_0(\R^d), \|\cdot\|_\infty)$ est séparable. Par le théorème de représentation de Riesz--Markov--Kakutani~\cite{rudin1987}, son dual topologique $C_0(\R^d)'$ s'identifie isométriquement à l'espace $\M(\R^d)$ des mesures de Radon signées finies muni de la norme variation totale $\|\mu\|_{\mathrm{TV}} = |\mu|(\R^d)$.
+
+\begin{definition}[Convergence vague vs convergence étroite]
+Soit $(\mu_n)_{n\ge 1}$ une suite dans $\ProbSp(\R^d)$ et $\mu \in \M_+(\R^d)$ une mesure positive de masse $\mu(\R^d) \le 1$ (une \emph{sous-probabilité}). On dit que :
+\begin{itemize}[itemsep=2pt]
+  \item $\mu_n$ \textbf{converge vaguement} vers $\mu$ ($\mu_n \vague \mu$) si $\mu_n \weakstar \mu$ dans $C_0(\R^d)'$, c'est-à-dire
+  \[
+    \forall f \in C_0(\R^d), \qquad \lim_{n\to\infty} \int_{\R^d} f\dd\mu_n = \int_{\R^d} f\dd\mu ;
+  \]
+  \item $\mu_n$ \textbf{converge étroitement} (ou \textbf{en loi}) vers $\mu \in \ProbSp(\R^d)$ ($\mu_n \narrow \mu$) si la convergence a lieu pour toute $f \in C_b(\R^d)$.
+\end{itemize}
+\end{definition}
+
+L'application directe du théorème de compacité faible-$\star$ du cours d'analyse fonctionnelle~\cite[Thm.~3.3.4, p.~60]{chemin2017} (théorème de Banach--Alaoglu séquentiel~\cite[Thm.~3.16]{brezis2011}, obtenu par procédé diagonal de Cantor sur une partie dénombrable dense de $C_0(\R^d)$) fournit gratuitement un théorème d'extraction fondamental pour les lois de probabilité.
+
+\begin{theorem}[Compacité vague / Helly--Banach--Alaoglu séquentiel]
+\label{thm:vague_compactness}
+De toute suite $(\mu_n)_{n \ge 1}$ de mesures de probabilité sur $\R^d$, on peut extraire une sous-suite $(\mu_{\phi(n)})_{n \ge 1}$ convergeant vaguement vers une sous-probabilité $\mu \in \M_+(\R^d)$ vérifiant $\mu(\R^d) \le 1$.
+\end{theorem}
+
+\begin{proof}
+Comme $\|\mu_n\|_{C_0'} = \mu_n(\R^d) = 1$ pour tout $n$ et $C_0(\R^d)$ est séparable, le théorème~3.3.4 de~\cite{chemin2017} fournit une extraction $\phi$ et une forme linéaire continue $L \in C_0(\R^d)'$ telle que $\lim_{n\to\infty}\int f\dd\mu_{\phi(n)} = \langle L, f \rangle$ pour toute $f \in C_0(\R^d)$. Pour $f \ge 0$, $\langle L, f \rangle \ge 0$, donc par Riesz--Markov--Kakutani $L$ est représentée par une mesure positive $\mu \in \M_+(\R^d)$. Enfin, la semi-continuité inférieure de la norme duale~\cite[Thm.~3.3.1]{chemin2017} donne $\mu(\R^d) = \|L\|_{C_0'} \le \liminf_{n\to\infty} \|\mu_{\phi(n)}\|_{C_0'} = 1$.
+\end{proof}
+
+L'inégalité $\mu(\R^d) \le 1$ peut être \emph{stricte} : une partie de la masse de probabilité peut « s'échapper à l'infini ». Par exemple :
+\begin{itemize}[itemsep=2pt]
+  \item pour $\nu_n = \frac{1}{2}\mathcal{N}(0,1) + \frac{1}{2}\mathcal{N}(n, 1)$, toute fonction $f \in C_0(\R)$ tend vers $0$ en $+\infty$, donc $\int f\dd\nu_n \to \frac{1}{2}\int f\dd\gamma$ : on a $\nu_n \vague \frac{1}{2}\gamma$ (perte de moitié de la masse), tandis que $\int \mathbf{1}\dd\nu_n = 1 \not\to \frac{1}{2}$ ;
+  \item pour $\eta_n = \mathcal{N}(0, n)$, la densité est majorée par $(2\pi n)^{-1/2} \to 0$, donc $\eta_n \vague 0$ (perte totale de masse).
+\end{itemize}
+
+\subsection{Tension et preuve complète du théorème de Prokhorov sur $\R^d$}
+
+La condition exacte qui verrouille la masse dans des compacts et empêche cette perte à l'infini est la notion de \emph{tension} (\emph{tightness}).
+
+\begin{definition}[Famille tendue de probabilités]
+Une famille $\mathcal{K} \subset \ProbSp(\R^d)$ est dite \emph{tendue} si
+\begin{equation}
+  \forall \eta > 0,\;\exists R > 0 \quad \text{tel que} \quad \sup_{\mu \in \mathcal{K}} \mu\big(\R^d \setminus [-R, R]^d\big) \le \eta.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Équivalence vague $\Leftrightarrow$ étroite en l'absence de perte de masse]
+\label{lem:vague_to_narrow}
+Soit $(\mu_n)_{n\ge 1} \subset \ProbSp(\R^d)$ convergeant vaguement vers $\mu \in \M_+(\R^d)$. Alors $\mu_n \narrow \mu$ si et seulement si $\mu(\R^d) = 1$. De plus, pour vérifier $\mu_n \narrow \mu$ lorsque $\mu \in \ProbSp(\R^d)$ est déjà connue, il suffit de tester $\int \varphi\dd\mu_n \to \int \varphi\dd\mu$ pour tout $\varphi \in \Dtest(\R^d)$ (ou $\Sch(\R^d)$).
+\end{lemma}
+
+\begin{proof}
+L'implication directe est immédiate en prenant $f \equiv 1 \in C_b(\R^d)$. Réciproquement, supposons $\mu_n \vague \mu$ avec $\mu(\R^d) = 1$, et soit $f \in C_b(\R^d)$ avec $M \coloneqq \|f\|_\infty$. Fixons $\eta > 0$. Comme $\mu(\R^d) = 1$, il existe $R > 0$ tel que $\mu([-R,R]^d) \ge 1 - \eta$. Par le corollaire~5.4.4 de~\cite{chemin2017} (construit par convolution $\varphi_\varepsilon \conv \ind_{K_\delta}$ avec une approximation de l'unité !), il existe une fonction plateau $\chi \in \Dtest(\R^d)$ à valeurs dans $[0, 1]$ valant $1$ sur $[-R, R]^d$. Alors $\chi \in C_0(\R^d)$ et $\chi f \in C_0(\R^d)$, tandis que $|1 - \chi| \le \ind_{\R^d \setminus [-R,R]^d}$ et donc :
+\begin{align*}
+  \left|\int f\dd\mu_n - \int f\dd\mu\right|
+  &\le \left|\int \chi f\dd\mu_n - \int \chi f\dd\mu\right| + M\int (1-\chi)\dd\mu_n + M\int (1-\chi)\dd\mu.
+\end{align*}
+Or $\int (1-\chi)\dd\mu_n = 1 - \int \chi\dd\mu_n \xrightarrow{n\to\infty} 1 - \int \chi\dd\mu = \int (1-\chi)\dd\mu \le \eta$. En passant à la limite supérieure, on obtient $\limsup_{n\to\infty} |\int f\dd\mu_n - \int f\dd\mu| \le 2M\eta$, d'où la convergence étroite. Enfin, si $\int \varphi\dd\mu_n \to \int \varphi\dd\mu$ sur $\Dtest(\R^d)$, la densité de $\Dtest(\R^d)$ dans $(C_0(\R^d), \|\cdot\|_\infty)$ (par régularisation $\varphi_\varepsilon \conv g$ d'une $g \in C_c(\R^d)$) combinée à la bornitude uniforme $\|\mu_n\|_{C_0'} = 1$ donne $\mu_n \vague \mu$, puis $\mu_n \narrow \mu$ puisque $\mu(\R^d) = 1$.
+\end{proof}
+
+On obtient alors presque sans effort le théorème de Prokhorov sur $\R^d$~\cite{billingsley1999} :
+
+\begin{theorem}[Prokhorov sur $\R^d$]
+\label{thm:prokhorov}
+Une famille $\mathcal{K} \subset \ProbSp(\R^d)$ est relativement séquentiellement compacte pour la convergence en loi si et seulement si $\mathcal{K}$ est tendue.
+\end{theorem}
+
+\begin{proof}
+\emph{Sens suffisant ($\Leftarrow$).} Soit $(\mu_n) \subset \mathcal{K}$ une suite tendue. Par le théorème~\ref{thm:vague_compactness}, une sous-suite $(\mu_{\phi(n)})$ converge vaguement vers une sous-probabilité $\mu$. Fixons $\eta > 0$ et $R > 0$ tel que $\mu_n([-R,R]^d) \ge 1 - \eta$ pour tout $n$. En choisissant $\chi \in \Dtest(\R^d)$ à valeurs dans $[0, 1]$ égale à $1$ sur $[-R, R]^d$, on a
+\[
+  \mu(\R^d) \ge \int \chi\dd\mu = \lim_{n\to\infty} \int \chi\dd\mu_{\phi(n)} \ge \liminf_{n\to\infty} \mu_{\phi(n)}([-R,R]^d) \ge 1 - \eta.
+\]
+Ceci valant pour tout $\eta > 0$, on conclut $\mu(\R^d) = 1$, et le lemme~\ref{lem:vague_to_narrow} donne $\mu_{\phi(n)} \narrow \mu$.
+
+\emph{Sens nécessaire ($\Rightarrow$).} Par contraposition, si $\mathcal{K}$ n'est pas tendue, il existe $\eta_0 > 0$ et une suite $(\mu_n) \subset \mathcal{K}$ telle que $\mu_n(\R^d \setminus [-n, n]^d) > \eta_0$ pour tout $n \ge 1$. Si une sous-suite $\mu_{\phi(n)}$ convergeait étroitement vers $\mu \in \ProbSp(\R^d)$, alors pour tout $R > 0$ et tout $n$ assez grand ($\phi(n) > R$), l'ouvert $G_R = \R^d \setminus [-R, R]^d$ vérifierait par le théorème de portmanteau~\cite[Thm.~6.2]{levy2024} (ou via une fonction continue $0 \le \psi_R \le \ind_{G_R}$) $\mu(\overline{G_R}) \ge \limsup_n \mu_{\phi(n)}(\overline{G_R}) \ge \eta_0$, ce qui contredit $\lim_{R\to\infty} \mu(\R^d \setminus (-R,R)^d) = 0$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_vague_vs_narrow_tightness.pdf}
+  \caption{\textbf{Convergence vague vs convergence étroite, tension et discontinuité en $0$.} (a) Échappement de la moitié de la masse pour $\nu_n = \frac{1}{2}\mathcal{N}(0,1) + \frac{1}{2}\mathcal{N}(n,1) \vague \frac{1}{2}\gamma$. (b) Masse capturée dans $[-4,4]$ : la suite tendue $(1-\frac{1}{n})\gamma + \frac{1}{n}\delta_n$ conserve toute sa masse asymptotiquement ($0{,}9666$ dès $n=30$), contrairement à $\nu_n$ ($0{,}5000$) et à $\mathcal{N}(0, n)$ ($0{,}5348 \to 0$). (c) Reflet spectral de la fuite de masse de $\mathcal{N}(0,n)$ : la limite simple des fonctions caractéristiques vaut $\ind_{\{0\}}$ et n'est pas continue en~$0$.}
+  \label{fig:exp2}
+\end{figure}
+
+La figure~\ref{fig:exp2} illustre ce mécanisme sur trois suites archétypales : la suite tendue $(1 - \frac{1}{n})\gamma + \frac{1}{n}\delta_n$ converge en loi vers $\gamma$ (bien que sa variance diverge, comme nous l'analyserons en section~\ref{sec:metrics}), tandis que la perte de masse de $\nu_n$ et de $\mathcal{N}(0, n)$ se manifeste directement dans le panneau~(c) par la perte de continuité en~$0$ de la limite des fonctions caractéristiques --- annonçant le théorème de Paul Lévy.

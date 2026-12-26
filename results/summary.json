@@ -1,0 +1,89 @@
+{
+  "exp1_mollifiers": {
+    "bump_norm_constant": 0.44399381616807937,
+    "heaviside_lp_slopes": {
+      "p=1": 1.0,
+      "p=2": 0.5,
+      "p=4": 0.25,
+      "p=inf": 0.0
+    },
+    "heaviside_errors_eps_0.01": {
+      "p=1": 0.007978845608028655,
+      "p=2": 0.048342008362821376,
+      "p=4": 0.13453550644818132,
+      "p=inf": 0.5
+    }
+  },
+  "exp2_prokhorov": {
+    "mass_in_minus4_4_at_n30": {
+      "tight_outlier": 0.9666054355991226,
+      "half_escaping": 0.4999683287581669,
+      "gaussian_var_n": 0.5347911815478583
+    }
+  },
+  "exp3_cantor_fejer": {
+    "cantor_recurrence_modulus_pi": 0.46627457895504937,
+    "cantor_recurrence_at_27pi": 0.46627457895504937,
+    "gibbs_overshoot_n25": 0.17940727014311153,
+    "fejer_max_n25": 0.9754786427680284,
+    "dirichlet_lebesgue_constants": {
+      "5": 1.961360593766015,
+      "15": 2.38118634291807,
+      "25": 2.5829447919636577,
+      "50": 2.8598703430467705
+    }
+  },
+  "exp4_trotter_bernstein": {
+    "trotter_rademacher_slope": -1.0024,
+    "trotter_asymmetric_slope": -0.5163,
+    "trotter_rademacher_error_n256": 0.00025082161528033886,
+    "trotter_asymmetric_error_n256": 0.006879947740338732,
+    "kolmogorov_rademacher_n256": 0.02490955496807512,
+    "smoothed_tv": {
+      "eps=0.15": {
+        "n=16": 0.11238151299165153,
+        "n=256": 0.00043656971586421105
+      },
+      "eps=0.35": {
+        "n=16": 0.005918830641603137,
+        "n=256": 0.00036228645709153153
+      },
+      "eps=0.7": {
+        "n=16": 0.00336667616496146,
+        "n=256": 0.00020562697051476817
+      }
+    },
+    "bernstein_smooth_slope": -0.9939,
+    "bernstein_kink_slope": -0.4975
+  },
+  "exp5_metrics": {
+    "gaussian_to_dirac_eps_0.01": {
+      "eps": 0.01,
+      "tv": 1.0,
+      "kolmogorov": 0.5,
+      "w1": 0.007978845608028654,
+      "w2": 0.01,
+      "mmd_h1": 0.04834088174639194
+    },
+    "mmd_h1_dirac_slope": 0.5,
+    "outlier_n100": {
+      "n": 100.0,
+      "tv": 0.01,
+      "kolmogorov": 0.01,
+      "w1": 1.0,
+      "w2": 9.733748954825634,
+      "mmd_h1": 0.008448619935101256
+    }
+  },
+  "exp6_kde_haar": {
+    "kde_n500_h_star": 0.24114805454224916,
+    "kde_n500_mise_star": 0.0025848370641010235,
+    "kde_scaling_h_slope": -0.2088,
+    "kde_scaling_mise_slope": -0.7759,
+    "kde_n10000_h_star": 0.12757334659078556,
+    "kde_n10000_mise_star": 0.0002577373868327005,
+    "haar_l2_error_level0": 0.6364087171591266,
+    "haar_l2_error_level4": 0.07671685086867597,
+    "haar_l2_error_level8": 0.004804017350527827
+  }
+}

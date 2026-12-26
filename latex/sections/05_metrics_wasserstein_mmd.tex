@@ -1,0 +1,129 @@
+\section{Métriser la convergence en loi : Transport optimal ($W_1, W_2$) et norme duale de Sobolev ($\mmd$)}
+\label{sec:metrics}
+
+La convergence en loi est une notion topologique faible-$\star$, mais elle est \emph{métrisable} sur $\ProbSp(\R^d)$. Toutefois, toutes les distances usuelles ne capturent pas la même topologie ! Cette section établit un lien inédit entre le chapitre~8 de~\cite{chemin2017} (résolution de $u - u'' = f$ par le noyau de Laplace $\frac{1}{2}e^{-|\cdot|}$), les espaces de Hilbert à noyau reproduisant (RKHS) et les distances de Wasserstein du transport optimal~\cite{villani2009}, mettant au jour le rôle précis de l'\emph{intégrabilité uniforme} du cours de probabilités~\cite[Chap.~2, §4.3]{levy2024}.
+
+\subsection{Distance de Wasserstein $W_p$ et contraction par approximation de l'unité}
+
+Pour $p \ge 1$, on note $\ProbSp_p(\R) \coloneqq \{\mu \in \ProbSp(\R) : \int_\R |x|^p\dd\mu(x) < \infty\}$. La \textbf{distance de Wasserstein d'ordre~$p$} entre $\mu, \nu \in \ProbSp_p(\R)$ est définie par le problème de transport optimal de Monge--Kantorovich :
+\begin{equation}
+  W_p(\mu, \nu) \coloneqq \left(\inf_{\pi \in \Pi(\mu, \nu)} \iint_{\R\times\R} |x - y|^p\dd\pi(x, y)\right)^{1/p},
+\end{equation}
+où $\Pi(\mu, \nu)$ désigne l'ensemble des couplages de marginales $\mu$ et $\nu$. En dimension $d = 1$, la solution optimale est explicite via le couplage comonotone des fonctions quantiles $F_\mu^{-1}(U), F_\nu^{-1}(U)$ ($U \sim \mathcal{U}([0,1])$)~\cite{villani2009} :
+\begin{align}
+  W_p(\mu, \nu) &= \left(\int_0^1 \big|F_\mu^{-1}(u) - F_\nu^{-1}(u)\big|^p\dd u\right)^{1/p}, \\
+  W_1(\mu, \nu) &= \int_{\R} |F_\mu(x) - F_\nu(x)|\dd x = \sup_{\|f\|_{\Lip}\le 1}\left|\int_{\R} f\dd(\mu-\nu)\right|.
+\end{align}
+Cette dernière identité est la \emph{dualité de Kantorovich--Rubinstein} : $W_1$ est une norme duale sur l'espace des fonctions $1$-lipschitziennes ! L'interaction entre $W_p$ et les approximations de l'unité est particulièrement élégante :
+
+\begin{proposition}[Approximations de l'unité dans $(\ProbSp_p(\R), W_p)$]
+\label{prop:wasserstein_mollifier}
+Soit $\varphi_\varepsilon$ une approximation de l'unité positive associée à $Z \in L^p(\Omega)$ ($p \ge 1$). Alors, pour toutes $\mu, \nu \in \ProbSp_p(\R)$ :
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Vitesse de régularisation} : $W_p(\mu \conv \varphi_\varepsilon, \mu) \le \varepsilon\,\|Z\|_{L^p}$, avec égalité lorsque $\mu = \delta_0$ ;
+  \item \textbf{Contraction par convolution} : $W_p(\mu \conv \varphi_\varepsilon, \nu \conv \varphi_\varepsilon) \le W_p(\mu, \nu)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pour~(i), le couplage $(X, X + \varepsilon Z)$ (avec $X \sim \mu$ indépendant de $Z$) appartient à $\Pi(\mu, \mu \conv \varphi_\varepsilon)$, d'où $W_p(\mu \conv \varphi_\varepsilon, \mu) \le (\E[|\varepsilon Z|^p])^{1/p} = \varepsilon \|Z\|_{L^p}$. Pour~(ii), si $(X, Y)$ réalise le couplage optimal entre $\mu$ et $\nu$ et $Z$ est indépendant de $(X,Y)$, alors $(X + \varepsilon Z, Y + \varepsilon Z)$ est un couplage entre $\mu \conv \varphi_\varepsilon$ et $\nu \conv \varphi_\varepsilon$ de coût $\E[|(X+\varepsilon Z)-(Y+\varepsilon Z)|^p]^{1/p} = W_p(\mu,\nu)$.
+\end{proof}
+
+Un théorème fondamental du transport optimal~\cite[Thm.~6.9]{villani2009} caractérise la topologie induite par $W_p$ : \emph{on a $W_p(\mu_n, \mu) \to 0$ si et seulement si $\mu_n \narrow \mu$ \textbf{et} $\int |x|^p\dd\mu_n \to \int |x|^p\dd\mu$} (ce qui équivaut à la convergence en loi plus l'\textbf{intégrabilité uniforme} de $(|X_n|^p)_{n\ge 1}$ au sens du cours~\cite[Déf.~4.8, p.~38]{levy2024} !). Ainsi, $W_p$ est strictement plus forte que la convergence en loi.
+
+\subsection{Le noyau de Laplace de l'opérateur $\mathrm{Id} - \Delta$ et la métrique $\mmd$}
+
+Peut-on construire une norme duale hilbertienne qui métrise \emph{exactement} la convergence en loi sur tout $\ProbSp(\R)$, sans aucune hypothèse de moment ? La réponse se cache dans la toute dernière page du cours d'analyse fonctionnelle~\cite[Thm.~8.3.2, p.~143]{chemin2017} (et dans la séance~8 de l'outline 2025) !
+
+Considérons l'espace de Sobolev $H^1(\R) = \{f \in L^2(\R) : f' \in L^2(\R)\}$ muni du produit scalaire hilbertien
+\begin{equation}
+  \langle f, g \rangle_{H^1} \coloneqq \int_{\R} \big(f(x)\overline{g(x)} + f'(x)\overline{g'(x)}\big)\dd x
+  = \frac{1}{2\pi}\int_{\R} (1 + \xi^2)\,\widehat{f}(\xi)\,\overline{\widehat{g}(\xi)}\dd\xi.
+\end{equation}
+D'après le théorème~8.3.2 de~\cite{chemin2017}, la solution fondamentale de l'équation $u - u'' = \delta_0$ dans $\Sch'(\R)$ est la densité de la loi de Laplace $k_0(x) = \frac{1}{2}e^{-|x|}$, dont la transformée de Fourier vaut $\widehat{k_0}(\xi) = \frac{1}{1+\xi^2}$. Par conséquent, le noyau symétrique $k(x, y) \coloneqq \frac{1}{2}e^{-|x-y|}$ est le \textbf{noyau reproduisant} de l'espace de Hilbert $H^1(\R)$ : pour tout $x \in \R$ et toute $f \in H^1(\R)$, $k(x, \cdot) \in H^1(\R)$ et
+\begin{equation}
+  \big\langle f,\, k(x, \cdot)\big\rangle_{H^1}
+  = \frac{1}{2\pi}\int_{\R} (1 + \xi^2)\,\widehat{f}(\xi)\,\frac{e^{i\xi x}}{1 + \xi^2}\dd\xi
+  = f(x).
+\end{equation}
+En particulier, l'évaluation ponctuelle $\delta_x$ est une forme linéaire continue sur $H^1(\R)$ (alors qu'elle ne l'est pas sur $L^2(\R)$ !), et plus généralement toute probabilité $\mu \in \ProbSp(\R)$ définit une forme linéaire continue sur $H^1(\R)$, de norme duale appelée \textbf{Maximum Mean Discrepancy}~\cite{gretton2012} associée à $H^1(\R)$ (c'est-à-dire la norme $H^{-1}(\R)$) :
+\begin{equation}
+  \mmd(\mu, \nu) \coloneqq \|\mu - \nu\|_{H^{-1}(\R)} = \sup_{\|f\|_{H^1} \le 1} \left|\int_{\R} f\dd\mu - \int_{\R} f\dd\nu\right|.
+\end{equation}
+
+\begin{theorem}[Formule de Plancherel et métrisation de la convergence en loi par $\mmd$]
+\label{thm:mmd_metrization}
+Pour toutes mesures de probabilité $\mu, \nu \in \ProbSp(\R)$ :
+\begin{enumerate}[label=(\roman*)]
+  \item On dispose de la double représentation spatiale (noyau de Laplace) et spectrale (Plancherel) :
+  \begin{equation}
+  \begin{aligned}
+    \mmd^2(\mu, \nu)
+    &= \iint_{\R^2} \frac{1}{2}e^{-|x-y|}\dd(\mu - \nu)(x)\dd(\mu - \nu)(y) \\
+    &= \frac{1}{2\pi}\int_{\R} \frac{|\Phi_\mu(\xi) - \Phi_\nu(\xi)|^2}{1 + \xi^2}\dd\xi.
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Métrisation exacte sur $\ProbSp(\R)$} : une suite $(\mu_n)_{n\ge 1}$ dans $\ProbSp(\R)$ converge en loi vers $\mu \in \ProbSp(\R)$ si et seulement si $\lim_{n\to\infty} \mmd(\mu_n, \mu) = 0$.
+  \item \textbf{Non-complétude de $(\ProbSp(\R), \mmd)$} : la suite non tendue $\eta_n = \mathcal{N}(0, n)$ est de Cauchy pour $\mmd$ et vérifie $\|\eta_n\|_{H^{-1}} \to 0$ (elle converge dans $H^{-1}(\R)$ vers la mesure nulle $0 \notin \ProbSp(\R)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Par le théorème de représentation de Riesz~\cite[Thm.~4.3.1]{chemin2017}, le représentant de $\mu - \nu$ dans $H^1(\R)$ est la fonction $u_{\mu-\nu}(x) = \int k(x, y)\dd(\mu-\nu)(y) = (k_0 \conv (\mu-\nu))(x)$, de transformée de Fourier $\frac{\widehat{\mu}(\xi) - \widehat{\nu}(\xi)}{1+\xi^2}$. Le calcul de $\|u_{\mu-\nu}\|_{H^1}^2$ donne à la fois l'intégrale double en espace et l'intégrale de Plancherel en fréquence (en notant $|\widehat{\mu}(\xi)-\widehat{\nu}(\xi)| = |\Phi_\mu(-\xi)-\Phi_\nu(-\xi)|$).
+
+\emph{(ii)} Si $\mu_n \narrow \mu$, alors $\Phi_{\mu_n}(\xi) \to \Phi_\mu(\xi)$ pour tout $\xi \in \R$ et $|\Phi_{\mu_n}(\xi)-\Phi_\mu(\xi)|^2 / (1+\xi^2) \le 4/(1+\xi^2) \in L^1(\R)$, d'où $\mmd(\mu_n, \mu) \to 0$ par convergence dominée. Réciproquement, si $\mmd(\mu_n, \mu) \to 0$, alors pour toute fonction test $\varphi \in \Dtest(\R) \subset H^1(\R)$, $|\int \varphi\dd(\mu_n-\mu)| \le \|\varphi\|_{H^1}\,\mmd(\mu_n,\mu) \to 0$. Comme $\mu \in \ProbSp(\R)$ est de masse~$1$, le lemme~\ref{lem:vague_to_narrow} implique immédiatement $\mu_n \narrow \mu$.
+
+\emph{(iii)} Pour $\eta_n = \mathcal{N}(0, n)$, on a $\Phi_{\eta_n}(\xi) = e^{-n\xi^2/2} \to 0$ pour tout $\xi \neq 0$, et le théorème de convergence dominée donne
+\[
+  \|\eta_n\|_{H^{-1}(\R)}^2 = \frac{1}{2\pi}\int_{\R} \frac{e^{-n\xi^2}}{1+\xi^2}\dd\xi \;\xrightarrow{n\to\infty}\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Lien surprenant avec l'exercice~5.4.1 de la section~\ref{sec:mollifiers}]
+Lorsque $\mu_\varepsilon = \mathcal{N}(0,\varepsilon^2) \narrow \delta_0$, l'intégrale spectrale de $\mmd^2(\mu_\varepsilon, \delta_0)$ est dominée pour $\varepsilon \ll 1$ par les hautes fréquences $|\xi| \sim \varepsilon^{-1} \gg 1$, où $(1 + \xi^2)^{-1} \sim \xi^{-2}$. On obtient donc l'équivalent exact
+\[
+  \mmd\big(\mathcal{N}(0,\varepsilon^2), \delta_0\big)
+  \;\underset{\varepsilon \to 0}{\sim}\;
+  \|G_\varepsilon \conv H - H\|_{L^2(\R)}
+  = \left(\frac{\sqrt{2}-1}{\sqrt{\pi}}\right)^{1/2}\!\sqrt{\varepsilon}
+  \approx 0{,}483420\,\sqrt{\varepsilon},
+\]
+confirmé numériquement à $\varepsilon = 10^{-2}$ : $\mmd = 4{,}83409 \times 10^{-2}$ contre $\|G_\varepsilon \conv H - H\|_{L^2} = 4{,}83420 \times 10^{-2}$ !
+\end{remark}
+
+\subsection{Comparaison expérimentale des cinq distances}
+
+Pour mettre en évidence la hiérarchie fine entre $\dtv$, $\dk$, $W_1$, $W_2$ et $\mmd$, nous testons deux suites contrastées (figure~\ref{fig:exp5} et tableau~\ref{tab:exp5}) :
+\begin{enumerate}[label=(\alph*), itemsep=2pt]
+  \item \textbf{Suite régularisante} $\mu_\varepsilon = \mathcal{N}(0, \varepsilon^2) \narrow \delta_0$ : $\dtv \equiv 1$ et $\dk \equiv 1/2$ échouent à détecter la convergence, tandis que $W_1 = \varepsilon\sqrt{2/\pi}$, $W_2 = \varepsilon$ et $\mmd \sim 0{,}4834\,\sqrt{\varepsilon}$ convergent vers~$0$ ;
+  \item \textbf{Perturbation non uniformément intégrable} $\nu_n = (1 - \frac{1}{n})\gamma + \frac{1}{n}\delta_n \narrow \gamma = \mathcal{N}(0,1)$ : cette suite est tendue et converge en loi vers $\gamma$ (et même en variation totale : $\dtv(\nu_n, \gamma) = \frac{1}{n}$, $\dk(\nu_n, \gamma) = \frac{\Phi(n)}{n}$, $\mmd(\nu_n, \gamma) = O(\frac{1}{n})$ !). Pourtant, l'atome d'échappement $\frac{1}{n}\delta_n$ brise l'intégrabilité uniforme d'ordre~$1$ et~$2$ : un calcul exact par intégration par parties donne
+  \begin{equation}
+    W_1(\nu_n, \gamma) = 2\Phi(n) - 1 + \frac{2\phi(n)}{n} \;\xrightarrow{n\to\infty}\; 1 > 0,
+    \qquad
+    W_2(\nu_n, \gamma) \sim \sqrt{n} \;\xrightarrow{n\to\infty}\; +\infty !
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig5_probability_metrics.pdf}
+  \caption{\textbf{Hiérarchie des cinq distances sur $\ProbSp(\R)$.} (a) Pour l'approximation de l'unité $\mathcal{N}(0,\varepsilon^2) \narrow \delta_0$, seules les métriques faibles ($W_1, W_2, \mmd$) tendent vers~$0$. (b) Pour la perturbation non-UI $\nu_n = (1-\frac{1}{n})\gamma + \frac{1}{n}\delta_n \narrow \gamma$, $\dtv$, $\dk$ et $\mmd$ tendent vers~$0$ en $O(1/n)$, tandis que $W_1$ stagne à~$1$ et $W_2$ diverge en $\sqrt{n}$.}
+  \label{fig:exp5}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Suite de lois & $\dtv$ & $\dk$ & $\mmd$ & $W_1$ & $W_2$ \\
+    \midrule
+    $\mathcal{N}(0, \varepsilon^2)$ vs $\delta_0$ ($\varepsilon = 10^{-2}$) & $1{,}0000$ & $0{,}5000$ & $0{,}04834$ & $0{,}00798$ & $0{,}01000$ \\
+    $\nu_{100} = 0{,}99\,\gamma + 0{,}01\,\delta_{100}$ vs $\gamma$ & $0{,}0100$ & $0{,}0100$ & $0{,}00845$ & $1{,}00000$ & $9{,}73375$ \\
+    \midrule
+    Métrise $\narrow$ sur tout $\ProbSp(\R)$ ? & Non & Non & \textbf{Oui} & Non ($\ProbSp_1$) & Non ($\ProbSp_2$) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Valeurs numériques exactes des cinq métriques illustrant leur sensibilité respective aux atomes (à gauche) et aux queues non uniformément intégrables (à droite).}
+  \label{tab:exp5}
+\end{table}

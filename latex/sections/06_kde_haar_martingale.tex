@@ -1,0 +1,83 @@
+\section{Approche empirique : Parzen--Rosenblatt et martingale de Haar}
+\label{sec:kde_haar}
+
+Dans les sections précédentes, nous avons appliqué une approximation de l'unité à une mesure déterministe~$\mu$. Que se passe-t-il lorsque $\mu$ est \emph{inconnue} et n'est observée qu'à travers un échantillon i.i.d. $X_1, \dots, X_n \sim \mu$ ? On aboutit au cœur de la statistique non paramétrique --- la convolution de la mesure empirique par une approximation de l'unité --- que nous complétons par un pont final entre l'exercice~5.3.2 de~\cite{chemin2017} et les martingales fermées de~\cite{levy2024}.
+
+\subsection{Convolution de la mesure empirique : le compromis biais--variance}
+
+Soit $(X_i)_{i\ge 1}$ une suite i.i.d. de loi $\mu = f\dd x$ avec $f \in L^1(\R) \cap L^2(\R)$. La \textbf{mesure empirique}
+\begin{equation}
+  \widehat{\mu}_n \coloneqq \frac{1}{n}\sum_{i=1}^{n} \delta_{X_i}
+\end{equation}
+converge en loi presque sûrement vers $\mu$ (théorème de Glivenko--Cantelli / Varadarajan, conséquence directe de la loi forte des grands nombres sur une famille dénombrable dense de $C_0(\R)$). Toutefois, $\widehat{\mu}_n$ est purement discrète ($\dtv(\widehat{\mu}_n, \mu) = 1$) et ne fournit pas d'estimateur de la densité~$f$.
+
+L'idée de Parzen~\cite{parzen1962} et Rosenblatt consiste précisément à régulariser $\widehat{\mu}_n$ par une approximation de l'unité $K_{h_n}(x) = h_n^{-1} K(x/h_n)$ ($K \in L^1 \cap L^2$, $\int K = 1$, de fenêtre $h_n > 0$) :
+\begin{equation}
+  \widehat{f}_{n, h_n}(x) \coloneqq (\widehat{\mu}_n \conv K_{h_n})(x) = \frac{1}{n h_n}\sum_{i=1}^{n} K\!\left(\frac{x - X_i}{h_n}\right).
+\end{equation}
+Pour évaluer la qualité de reconstruction en norme $L^2(\R)$, on étudie le \emph{Mean Integrated Squared Error} ($\MISE$), qui fait apparaître une tension fascinante entre le théorème d'analyse fonctionnelle ($h_n \to 0$) et l'aléa probabiliste ($n \to \infty$).
+
+\begin{theorem}[Décomposition biais--variance exacte et consistance $L^2$ de Parzen--Rosenblatt]
+\label{thm:kde_mise}
+Soient $f \in L^1(\R) \cap L^2(\R)$ une densité de probabilité et $K \in L^1(\R) \cap L^2(\R)$ un noyau tel que $\int_\R K = 1$. Pour tous $n \ge 1$ et $h > 0$,
+\begin{equation}
+  \MISE(n, h) \coloneqq \E\!\left[\|\widehat{f}_{n,h} - f\|_{L^2}^2\right]
+  = \underbrace{\|K_h \conv f - f\|_{L^2}^2}_{\text{Biais}^2 \text{ (Analyse)}}
+  + \underbrace{\frac{1}{n}\!\left(\frac{\|K\|_{L^2}^2}{h} - \|K_h \conv f\|_{L^2}^2\right)}_{\text{Variance (Probabilités)}}.
+\end{equation}
+En conséquence :
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Consistance $L^2$ universelle} : si $h_n \to 0$ et $n h_n \to +\infty$, alors $\lim_{n\to\infty} \MISE(n, h_n) = 0$.
+  \item \textbf{Vitesse optimale minimax} : si $f \in C^2 \cap H^2(\R)$ et $K$ est symétrique avec $\mu_2(K) \coloneqq \int u^2 K(u)\dd u < \infty$, alors
+  \begin{equation}
+    \MISE(n, h) = \frac{\mu_2(K)^2}{4}\,\|f''\|_{L^2}^2\,h^4 + \frac{\|K\|_{L^2}^2}{nh} + o\!\left(h^4 + \frac{1}{nh}\right),
+  \end{equation}
+  qui est minimisée pour la fenêtre optimale $h_n^\star = \left(\frac{\|K\|_{L^2}^2}{\mu_2(K)^2 \|f''\|_{L^2}^2}\right)^{1/5} n^{-1/5}$, conduisant à la vitesse minimax $\MISE(n, h_n^\star) \asymp n^{-4/5}$~\cite{tsybakov2009}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Par le théorème de Fubini--Tonelli, $\MISE(n,h) = \int_\R \E[(\widehat{f}_{n,h}(x) - f(x))^2]\dd x$. Or, pour chaque $x \in \R$, les variables $K_h(x - X_i)$ sont i.i.d. d'espérance $\E[K_h(x - X_1)] = (K_h \conv f)(x)$, d'où la décomposition biais--variance ponctuelle :
+\[
+  \E\big[(\widehat{f}_{n,h}(x) - f(x))^2\big]
+  = \big((K_h \conv f)(x) - f(x)\big)^2 + \frac{1}{n}\Var\big(K_h(x - X_1)\big).
+\]
+En intégrant en $x \in \R$ et en utilisant $\int_\R \E[K_h(x - X_1)^2]\dd x = \int_\R \big(\int_\R K_h(x - y)^2\dd x\big) f(y)\dd y = \|K_h\|_{L^2}^2 = h^{-1}\|K\|_{L^2}^2$ (invariance par translation de Lebesgue et $\int f = 1$), on obtient l'identité exacte annoncée.
+
+Pour~(i), si $h_n \to 0$, le terme de biais $\|K_{h_n} \conv f - f\|_{L^2}^2$ tend vers~$0$ par le théorème de régularisation~$L^2$~\cite[Thm.~5.4.5]{chemin2017}, tandis que la variance est majorée par $\frac{\|K\|_{L^2}^2}{n h_n} \to 0$ dès que $n h_n \to +\infty$. Pour~(ii), un développement de Taylor à l'ordre~$2$ de $(K_h \conv f)(x) - f(x) = \int K(u)(f(x-hu) - f(x))\dd u$ donne $\frac{h^2}{2}\mu_2(K) f''(x) + o(h^2)$ en $L^2$ (vérifiable rigoureusement via Plancherel puisque $\widehat{K_h}(\xi) - 1 = -\frac{1}{2}\mu_2(K)h^2\xi^2 + o(h^2\xi^2)$) ; la minimisation de $A h^4 + B/(nh)$ en $h > 0$ donne immédiatement $h_n^\star = (B / (4An))^{1/5} \asymp n^{-1/5}$ et $\MISE^\star \asymp n^{-4/5}$.
+\end{proof}
+
+Dans le cas d'un mélange gaussien $f(x) = \sum_j w_j \phi_{\sigma_j}(x - m_j)$ lissé par le noyau gaussien $G_h$, la stabilité des gaussiennes par convolution permet d'évaluer le MISE \emph{analytiquement sans aucune approximation asymptotique} (formule exacte de Marron--Wand~\cite{marron1992}). Sur le mélange bimodal $f = 0{,}4\,\mathcal{N}(-1{,}5,\, 0{,}55^2) + 0{,}6\,\mathcal{N}(1{,}5,\, 0{,}85^2)$ (figure~\ref{fig:exp6}, panneaux~(a) et~(b)), on observe :
+\begin{itemize}[itemsep=2pt]
+  \item à $n = 500$, la fenêtre optimale exacte vaut $h^\star(500) = 0{,}2411$ ($\MISE^\star = 2{,}585 \times 10^{-3}$), en parfait accord avec la courbe empirique Monte Carlo ; un sous-lissage ($h = 0{,}06$) fait réapparaître les pics de Dirac de $\widehat{\mu}_n$, tandis qu'un sur-lissage ($h = 0{,}95$) écrase les deux modes (biais élevé) ;
+  \item entre $n = 10^3$ et $n = 3 \times 10^4$, la régression log--log fournit les pentes empiriques $-0{,}2088 \approx -1/5$ pour la fenêtre $h^\star(n)$ (qui vaut $0{,}1276$ à $n = 10^4$) et $-0{,}7759 \approx -4/5$ pour le risque optimal $\MISE^\star(n)$ (égal à $2{,}577 \times 10^{-4}$ à $n = 10^4$).
+\end{itemize}
+
+\subsection{Épilogue : régularisation locale (Ex. 5.3.2) et martingales fermées de Lévy}
+
+Pour refermer ce pont sur le cœur même du cours \emph{Probabilités Approfondies}~\cite[Chap.~1 et~2]{levy2024}, revenons à l'\textbf{exercice~5.3.2} de~\cite[p.~97]{chemin2017}. Jean-Yves Chemin y introduit une régularisation linéaire des fonctions de $L^p(K)$ sur un compact $K = [0,1]$ partitionné en cellules disjointes $(A_{j,m})_{1\le j \le 2^m}$ de diamètre $2^{-m}$ :
+\begin{equation}
+  (P_m f)(u) \coloneqq \sum_{j=1}^{2^m} \left(\frac{1}{\mathrm{Leb}(A_{j,m})}\int_{A_{j,m}} f(t)\dd t\right)\ind_{A_{j,m}}(u).
+\end{equation}
+Les quatre propriétés demandées dans l'exercice d'analyse fonctionnelle --- contraction $\|P_m\|_{\mathcal{L}(L^p)} \le 1$, symétrie $\int f (P_m g) = \int (P_m f) g$, idempotence $P_m^2 = P_m$ et convergence $\|P_m f - f\|_{L^p} \to 0$ --- ont une \textbf{traduction probabiliste exacte} sur l'espace probabilisé $([0,1], \mathcal{B}([0,1]), \mathrm{Leb})$ muni de la filtration dyadique $\mathscr{F}_m \coloneqq \sigma\big(\{[(j-1)2^{-m}, j 2^{-m}) : 1 \le j \le 2^m\}\big)$ :
+\begin{equation}
+  P_m f = \E\big[f \mid \mathscr{F}_m\big] \quad \text{p.s.}
+\end{equation}
+Ainsi :
+\begin{enumerate}[label=(\roman*), itemsep=2pt]
+  \item La contraction $\|P_m f\|_{L^p} \le \|f\|_{L^p}$ est l'\emph{inégalité de Jensen conditionnelle}~\cite[Thm.~4.12]{levy2024} ;
+  \item Pour $p = 2$, la symétrie et l'idempotence expriment que $P_m f = \E[f \mid \mathscr{F}_m]$ est la \emph{projection orthogonale} de $f$ sur le sous-espace fermé $L^2([0,1], \mathscr{F}_m)$~\cite[Thm.~6.1, p.~17]{levy2024} ;
+  \item La suite $(M_m)_{m\ge 0} \coloneqq (P_m f)_{m\ge 0}$ est une \textbf{martingale fermée} (donc uniformément intégrable~\cite[Thm.~4.18]{levy2024}, voir aussi~\cite{williams1991}) : comme $\mathscr{F}_\infty = \sigma(\bigcup_m \mathscr{F}_m) = \mathcal{B}([0,1])$, le \textbf{théorème de convergence de Lévy}~\cite[Thm.~4.21, p.~42]{levy2024} implique simultanément la convergence $L^p$ (démontrée en analyse) \emph{et} la convergence \textbf{presque sûre} $P_m f \to f$ (théorème de différentiation de Lebesgue dyadique !), avec l'identité de Pythagore orthogonale :
+  \begin{equation}
+    \|f - P_m f\|_{L^2([0,1])}^2 = \|f\|_{L^2}^2 - \|P_m f\|_{L^2}^2 = \sum_{k=m}^{\infty} \|P_{k+1} f - P_k f\|_{L^2([0,1])}^2.
+  \end{equation}
+\end{enumerate}
+
+La figure~\ref{fig:exp6}(c) illustre cette convergence de la martingale de Haar $P_m f$ sur $f(u) = \sin(2\pi u) + 0{,}6|u - 0{,}35|$ : l'erreur $L^2$ décroît de $0{,}6364$ ($m=0$) à $0{,}0767$ ($m=4$) puis $0{,}00480$ ($m=8$), conformément au taux $O(2^{-m})$ pour une fonction lipschitzienne.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_kde_and_haar_martingale.pdf}
+  \caption{\textbf{Estimateur de Parzen--Rosenblatt et martingale conditionnelle de Haar.} (a) Trois régimes de fenêtre $h$ pour $\widehat{f}_{n,h} = \widehat{\mu}_n \star G_h$ ($n=500$). (b) Décomposition exacte biais$^2$ + variance (Marron--Wand) confrontée aux estimations Monte Carlo, atteignant son minimum en $h^\star = 0{,}2411$ ($\MISE^\star = 2{,}585 \times 10^{-3}$). (c) Convergence $L^2$ et presque sûre de l'opérateur dyadique $P_m f = \E[f \mid \mathscr{F}_m]$~\cite[Ex.~5.3.2]{chemin2017} vu comme martingale fermée~\cite[Thm.~4.21]{levy2024}.}
+  \label{fig:exp6}
+\end{figure}

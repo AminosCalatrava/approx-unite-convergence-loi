@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "approx-unite-convergence-loi"
+version = "1.0.0"
+description = "Approximations de l'unité, dualité faible-* et convergence en loi : pont numérique et théorique entre analyse fonctionnelle et probabilités approfondies."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Amine EL MIR"}
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

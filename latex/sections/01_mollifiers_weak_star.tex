@@ -1,0 +1,131 @@
+\section{Approximations de l'unité, non-réflexivité de $L^1$ et convergence vers $\delta_0$}
+\label{sec:mollifiers}
+
+Le point de départ de notre passerelle se trouve au chapitre~5 du cours \emph{Bases d'Analyse Fonctionnelle}~\cite{chemin2017} (théorème~5.4.5 et remarques de dualité, pp.~100--108). En analyse, on introduit les approximations de l'unité pour lisser une fonction de $L^p(\R^d)$ et démontrer la densité de $\Dtest(\R^d) = C_c^\infty(\R^d)$. Or, dès que l'on observe ce procédé par le prisme de la dualité, on voit naître la convergence en loi vers la masse de Dirac~$\delta_0$.
+
+\subsection{Suites régularisantes : convergence forte dans $L^p$ et échec en $L^\infty$}
+
+\begin{definition}[Approximation de l'unité / suite régularisante]
+\label{def:approx_unite}
+Soit $\varphi \in L^1(\R^d)$ une fonction d'intégrale $\int_{\R^d} \varphi(x)\dd x = 1$. On appelle \emph{approximation de l'unité} (ou \emph{suite régularisante}) associée à $\varphi$ la famille $(\varphi_\varepsilon)_{\varepsilon > 0}$ définie par
+\begin{equation}
+  \varphi_\varepsilon(x) \coloneqq \varepsilon^{-d}\,\varphi\!\left(\frac{x}{\varepsilon}\right), \qquad x \in \R^d.
+\end{equation}
+Lorsque $\varphi \ge 0$, chaque fonction $\varphi_\varepsilon$ est la densité d'une loi de probabilité sur~$\R^d$ : précisément, si $Z$ est une variable aléatoire de densité $\varphi$, alors $\varphi_\varepsilon$ est la densité de la variable contractée $Z_\varepsilon \coloneqq \varepsilon Z$.
+\end{definition}
+
+Trois noyaux canoniques joueront un rôle récurrent dans ce travail (en dimension $d=1$) :
+\begin{enumerate}[label=(\roman*)]
+  \item le \textbf{noyau gaussien} $G_\varepsilon(x) = \frac{1}{\sqrt{2\pi}\,\varepsilon}\exp\!\big(-\frac{x^2}{2\varepsilon^2}\big)$, densité de $\mathcal{N}(0,\varepsilon^2)$, élément de l'espace de Schwartz $\Sch(\R)$ de transformée de Fourier $\widehat{G_\varepsilon}(\xi) = e^{-\varepsilon^2\xi^2/2}$ (à un facteur $\sqrt{2}$ près sur $\varepsilon$, c'est le noyau utilisé dans~\cite[p.~122]{chemin2017}) ;
+  \item le \textbf{noyau de Cauchy--Poisson} $P_\varepsilon(x) = \frac{1}{\pi}\frac{\varepsilon}{\varepsilon^2 + x^2}$, densité de $\mathrm{Cauchy}(0,\varepsilon)$, de transformée de Fourier $\widehat{P_\varepsilon}(\xi) = e^{-\varepsilon|\xi|}$~\cite[Prop.~7.1.1]{chemin2017}, remarquable par ses queues lourdes ($\E[|Z|] = +\infty$) ;
+  \item la \textbf{bosse $C^\infty$ à support compact} $\varphi(x) = C^{-1}\exp\!\big(-\frac{1}{1-x^2}\big)\ind_{(-1,1)}(x) \in \Dtest(\R)$ (cf.~\cite[Prop.~5.4.1]{chemin2017}), avec constante de normalisation $C = \int_{-1}^{1} e^{-1/(1-t^2)}\dd t \approx 0{,}443994$.
+\end{enumerate}
+
+L'inégalité de Young $\|f \conv g\|_{L^p} \le \|f\|_{L^1}\|g\|_{L^p}$~\cite[Thm.~5.4.3]{chemin2017} et la continuité des translations dans $L^p(\R^d)$ pour $1 \le p < \infty$ entraînent le théorème fondamental de régularisation~\cite[Thm.~5.4.5]{chemin2017} (voir aussi~\cite{briane2006}) : pour toute $f \in L^p(\R^d)$ avec $1 \le p < \infty$,
+\begin{equation}
+  \lim_{\varepsilon \to 0} \|\varphi_\varepsilon \conv f - f\|_{L^p(\R^d)} = 0.
+\end{equation}
+Ce résultat tombe en défaut pour $p = \infty$, comme l'illustre l'exercice~5.4.1 de~\cite{chemin2017} sur la fonction de Heaviside $H = \ind_{[0, +\infty)}$. Le calcul explicite de l'erreur sur $H$ révèle en réalité un pont surprenant avec les distances de probabilités.
+
+\begin{proposition}[Taux exacts de régularisation de Heaviside et interprétation probabiliste]
+\label{prop:heaviside_rates}
+Soit $\varphi \in L^1(\R)$ une densité de probabilité paire, de fonction de répartition $F_1(u) = \int_{-\infty}^u \varphi(t)\dd t$, et soit $H = \ind_{[0,+\infty)}$. Alors $(\varphi_\varepsilon \conv H)(x) = F_1(x/\varepsilon)$ est la fonction de répartition de $Z_\varepsilon = \varepsilon Z$. De plus :
+\begin{enumerate}[label=(\roman*)]
+  \item Pour tout $p \in [1, \infty)$ tel que $C_{\varphi,p}^p \coloneqq 2\int_0^\infty (1 - F_1(u))^p\dd u < \infty$, on a l'identité exacte
+  \begin{equation}
+    \|\varphi_\varepsilon \conv H - H\|_{L^p(\R)} = C_{\varphi,p}\,\varepsilon^{1/p}.
+  \end{equation}
+  En particulier, pour le noyau gaussien $G_\varepsilon$ :
+  \begin{align}
+    \|G_\varepsilon \conv H - H\|_{L^1(\R)} &= \sqrt{\frac{2}{\pi}}\,\varepsilon = W_1\big(\mathcal{N}(0,\varepsilon^2), \delta_0\big), \\
+    \|G_\varepsilon \conv H - H\|_{L^2(\R)} &= \left(\frac{\sqrt{2}-1}{\sqrt{\pi}}\right)^{1/2}\!\sqrt{\varepsilon}.
+  \end{align}
+  \item En norme $L^\infty$, la convergence échoue uniformément : pour tout $\varepsilon > 0$,
+  \begin{equation}
+    \|\varphi_\varepsilon \conv H - H\|_{L^\infty(\R)} = \frac{1}{2} = \dk\big(\mathrm{Law}(Z_\varepsilon), \delta_0\big).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Par changement de variable $y = x - \varepsilon u$, on a $(\varphi_\varepsilon \conv H)(x) = \int_{-\infty}^x \varphi_\varepsilon(y)\dd y = F_1(x/\varepsilon)$. Par parité de $\varphi$, $F_1(-u) = 1 - F_1(u)$ et $F_1(0) = 1/2$. Ainsi, pour tout $x \neq 0$, $|(\varphi_\varepsilon \conv H)(x) - H(x)| = 1 - F_1(|x|/\varepsilon)$, qui décroît avec $|x|$ et tend vers $1/2$ quand $x \to 0^\pm$, ce qui prouve~(ii) et l'identité avec la distance de Kolmogorov $\dk$ entre $Z_\varepsilon$ et $\delta_0$ (dont la fonction de répartition est précisément $F_{\delta_0} = H$). Pour~(i), le changement de variable $u = x/\varepsilon$ donne immédiatement
+\[
+  \|\varphi_\varepsilon \conv H - H\|_{L^p(\R)}^p = 2\int_0^\infty \big(1 - F_1(x/\varepsilon)\big)^p\dd x = 2\varepsilon \int_0^\infty (1 - F_1(u))^p\dd u.
+\]
+Pour $p = 1$, $2\int_0^\infty (1 - F_1(u))\dd u = \int_0^\infty \Prob(|Z| > u)\dd u = \E[|Z|]$, soit $\sqrt{2/\pi}$ pour $Z \sim \mathcal{N}(0,1)$, qui coïncide avec la formule $W_1(\mu,\nu) = \int_\R |F_\mu - F_\nu|$ (voir section~\ref{sec:metrics}). Pour $p = 2$ et le noyau gaussien, la dérivée distributionnelle $H' = \delta_0$~\cite[Prop.~8.2.2]{chemin2017} donne en Fourier $\widehat{G_\varepsilon \conv H - H}(\xi) = \frac{e^{-\varepsilon^2\xi^2/2} - 1}{i\xi}$ ; par Plancherel et intégration par parties :
+\[
+  \|G_\varepsilon \conv H - H\|_{L^2(\R)}^2 = \frac{1}{\pi}\int_0^\infty \frac{(1 - e^{-\varepsilon^2\xi^2/2})^2}{\xi^2}\dd\xi = \frac{\varepsilon}{\pi}\int_0^\infty 2(e^{-u^2/2} - e^{-u^2})\dd u = \frac{\sqrt{2}-1}{\sqrt{\pi}}\,\varepsilon. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Queues lourdes de Cauchy]
+Pour le noyau de Cauchy $P_\varepsilon$, $1 - F_1(u) = \frac{1}{2} - \frac{1}{\pi}\arctan(u) \sim \frac{1}{\pi u}$ quand $u \to \infty$ : l'intégrale définissant $C_{P,p}$ converge pour tout $p > 1$, mais \emph{diverge pour $p=1$} (reflet direct de $\E[|Z|] = +\infty$). Sur tout intervalle compact $[-L, L]$ (ou pour $\ind_{[0,1]} \in L^1(\R)$), la convergence $\|P_\varepsilon \conv f - f\|_{L^1} \to 0$ reste bien entendu vraie.
+\end{remark}
+
+\subsection{Le basculement dual : de la non-fermeture faible-$\star$ de $L^1$ à la convergence en loi}
+
+La remarque des pages~104 et~107--108 de~\cite{chemin2017} constitue l'acte de naissance analytique des mesures singulières : l'espace $L^1(\R^d)$ ne peut pas s'identifier au dual d'un espace normé de fonctions contenant $C_c(\R^d)$. En effet, toute approximation de l'unité positive $(\varphi_\varepsilon)_{\varepsilon > 0}$ est bornée dans $L^1(\R^d)$ ($\|\varphi_\varepsilon\|_{L^1} = 1$), mais pour toute fonction $g \in C_b(\R^d)$ (et a fortiori $g \in C_0(\R^d)$),
+\begin{equation}
+  \lim_{\varepsilon \to 0} \int_{\R^d} \varphi_\varepsilon(x)\,g(x)\dd x
+  = \lim_{\varepsilon \to 0} \E\big[g(\varepsilon Z)\big]
+  = g(0) = \langle \delta_0, g \rangle,
+\end{equation}
+par le théorème de convergence dominée de Lebesgue. Or la forme linéaire continue $\delta_0 \in C_0(\R^d)'$ ne peut s'écrire sous la forme $\int_{\R^d} h(x)g(x)\dd x$ avec $h \in L^1(\R^d)$ : la boule unité de $L^1(\R^d)$ n'est donc pas fermée pour la topologie faible-$\star$ de $C_0(\R^d)' = \M(\R^d)$ (l'espace des mesures de Radon bornées, par le théorème de Riesz--Markov--Kakutani), et son adhérence faible-$\star$ contient toutes les mesures de probabilité $\ProbSp(\R^d)$ !
+
+En probabilités~\cite[App.~B, §6]{levy2024}, cette même égalité s'écrit $\varepsilon Z \lawconv 0$ (convergence en loi vers la constante $0$, équivalente ici à la convergence en probabilité), ou encore $\varphi_\varepsilon(x)\dd x \narrow \delta_0$. Plus généralement, si $X$ est une variable aléatoire quelconque de loi $\mu \in \ProbSp(\R^d)$ et $Z \sim \varphi(x)\dd x$ est indépendante de $X$, alors la mesure convoluée $\mu_\varepsilon \coloneqq \mu \conv \varphi_\varepsilon$ est la loi de $X + \varepsilon Z$ ; elle possède une densité $C^\infty$ si $\varphi \in \Sch(\R^d)$, et le théorème de Slutsky~\cite[Thm.~6.4]{levy2024} assure immédiatement :
+\begin{equation}
+  \mu \conv \varphi_\varepsilon \;\narrow\; \mu \qquad (\varepsilon \to 0).
+\end{equation}
+L'espace des lois à densité $C_c^\infty$ est donc \emph{dense} dans $\ProbSp(\R^d)$ pour la convergence en loi, même autour de lois purement atomiques ou singulières continues (comme la mesure de Cantor étudiée en section~\ref{sec:fourier_levy}).
+
+\subsection{Convergence forte vs convergence en loi : le lemme de Scheffé et sa rupture}
+
+Il est crucial de distinguer la convergence en loi ($\weakstar$) de la convergence en \emph{variation totale} (norme $L^1$ sur les densités), définie pour $\mu, \nu \in \ProbSp(\R^d)$ par
+\begin{equation}
+  \dtv(\mu, \nu) \coloneqq \sup_{A \in \mathcal{B}(\R^d)} |\mu(A) - \nu(A)| = \frac{1}{2}\|\mu - \nu\|_{\mathrm{TV}}.
+\end{equation}
+Lorsque $\mu = f\dd x$ et $\nu = g\dd x$ ont des densités par rapport à la mesure de Lebesgue, $\dtv(\mu, \nu) = \frac{1}{2}\|f - g\|_{L^1(\R^d)}$. Le lien classique entre convergence ponctuelle des densités et convergence en variation totale est donné par le lemme de Scheffé.
+
+\begin{theorem}[Lemme de Scheffé]
+\label{thm:scheffe}
+Soit $(f_n)_{n \ge 1}$ une suite de densités de probabilité sur $(\R^d, \mathrm{Leb})$ convergeant presque partout vers une densité de probabilité $f$. Alors
+\begin{equation}
+  \lim_{n \to \infty} \|f_n - f\|_{L^1(\R^d)} = 2\lim_{n\to\infty} \dtv(f_n\dd x, f\dd x) = 0,
+\end{equation}
+et en particulier $f_n\dd x \narrow f\dd x$.
+\end{theorem}
+
+\begin{proof}
+Comme $\int f_n = \int f = 1$, on a $\int (f - f_n)_+ = \int (f_n - f)_+$, d'où $\|f - f_n\|_{L^1} = 2\int_{\R^d} (f - f_n)_+\dd x$. Or $0 \le (f - f_n)_+ \le f \in L^1(\R^d)$ et $(f - f_n)_+ \to 0$ presque partout. Le théorème de convergence dominée conclut immédiatement.
+\end{proof}
+
+À l'opposé, pour une approximation de l'unité $(\varphi_\varepsilon)_{\varepsilon>0}$, on a $\varphi_\varepsilon(x) \to 0$ pour tout $x \neq 0$, mais la limite ponctuelle $f \equiv 0$ n'est \emph{pas} une densité de probabilité (toute la masse s'est concentrée en $0$, cf.~\cite[Rem.~6.6, p.~112]{levy2024}) ! De fait, puisque $\varphi_\varepsilon\dd x$ est absolument continue tandis que $\delta_0$ est portée par le négligeable $\{0\}$, on a pour tout $\varepsilon > 0$ :
+\begin{equation}
+  \dtv(\varphi_\varepsilon\dd x, \delta_0) \ge \big|(\varphi_\varepsilon\dd x)(\{0\}) - \delta_0(\{0\})\big| = |0 - 1| = 1.
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_mollifiers_heaviside_dirac.pdf}
+  \caption{\textbf{Approximations de l'unité et régularisation de Heaviside.} (a) Concentration vers $\delta_0$ des noyaux gaussien, bosse $\Dtest(\R)$ et Cauchy. (b) Régularisation $G_\varepsilon \conv H$ illustrant le saut incompressible $\ge 1/2$ en $0$~\cite[Ex.~5.4.1]{chemin2017}. (c) Erreur $\|G_\varepsilon \conv H - H\|_{L^p([-2,2])}$ en échelle log--log : pentes numériques exactes $1/p$ pour $p \in \{1, 2, 4\}$ et plateau à $1/2$ pour $p = \infty$.}
+  \label{fig:exp1}
+\end{figure}
+
+La figure~\ref{fig:exp1} et le tableau~\ref{tab:exp1} confirment exactement les prédictions de la proposition~\ref{prop:heaviside_rates} : les pentes empiriques de $\|G_\varepsilon \conv H - H\|_{L^p([-2,2])}$ valent $1{,}0000$, $0{,}5000$, $0{,}2500$ et $0{,}0000$ pour $p = 1, 2, 4, \infty$, et pour $\varepsilon = 10^{-2}$ on retrouve $\|G_\varepsilon \conv H - H\|_{L^1} = 7{,}9788 \times 10^{-3} = 10^{-2}\sqrt{2/\pi}$ ainsi que $\|G_\varepsilon \conv H - H\|_{L^2} = 4{,}8342 \times 10^{-2} = 10^{-1}\sqrt{(\sqrt{2}-1)/\sqrt{\pi}}$ à sept chiffres significatifs.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Norme $L^p$ & Pente théorique $1/p$ & Pente numérique & Erreur à $\varepsilon = 10^{-2}$ & Interprétation probabiliste \\
+    \midrule
+    $p = 1$      & $1{,}0000$ & $1{,}0000$ & $7{,}9788 \times 10^{-3}$ & $W_1(\mathcal{N}(0,\varepsilon^2), \delta_0) = \varepsilon\sqrt{2/\pi}$ \\
+    $p = 2$      & $0{,}5000$ & $0{,}5000$ & $4{,}8342 \times 10^{-2}$ & Norme $\dot{H}^{-1}$ ($\sim \mmd$) \\
+    $p = 4$      & $0{,}2500$ & $0{,}2500$ & $1{,}3454 \times 10^{-1}$ & Régularisation $L^4$ \\
+    $p = \infty$ & $0{,}0000$ & $0{,}0000$ & $5{,}0000 \times 10^{-1}$ & $\dk(\mathcal{N}(0,\varepsilon^2), \delta_0) = 1/2$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Validation quantitative de la proposition~\ref{prop:heaviside_rates} pour le noyau gaussien $G_\varepsilon$ sur $H = \ind_{\R_+}$.}
+  \label{tab:exp1}
+\end{table}

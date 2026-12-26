@@ -1,0 +1,122 @@
+\section{Analyse de Fourier, théorème de continuité de Paul Lévy et divagations harmoniques}
+\label{sec:fourier_levy}
+
+Dans le cours \emph{Probabilités Approfondies}~\cite[Thm.~6.5 et Rem.~6.6, pp.~111--112]{levy2024}, le théorème de continuité de Paul Lévy est \emph{admis sans démonstration}. Nous montrons ici comment les outils du cours d'analyse fonctionnelle~\cite[Chap.~7 et~8]{chemin2017} --- en particulier l'approximation de l'unité gaussienne $G_\varepsilon$ et la dualité dans $\Sch'(\R^d)$ --- permettent d'en donner une preuve courte, transparente et entièrement autonome.
+
+\subsection{Preuve complète du théorème de continuité de Paul Lévy par $G_\varepsilon$}
+
+Pour $\mu \in \ProbSp(\R^d)$, sa fonction caractéristique est la transformée de Fourier (au signe près dans l'exposant)
+\begin{equation}
+  \Phi_\mu(\xi) \coloneqq \int_{\R^d} e^{i\langle \xi, x\rangle}\dd\mu(x), \qquad \xi \in \R^d.
+\end{equation}
+Par convention du cours~\cite[Déf.~7.1.1]{chemin2017}, la transformée de Fourier d'une fonction $f \in L^1(\R^d)$ est $\widehat{f}(\xi) = \int_{\R^d} e^{-i\langle \xi, x\rangle} f(x)\dd x$, de sorte que $\Phi_\mu(\xi) = \widehat{\mu}(-\xi)$ au sens des distributions tempérées $\Sch'(\R^d)$.
+
+\begin{lemma}[Formule de Parseval pour les mesures et injectivité via $G_\varepsilon$]
+\label{lem:parseval_measures}
+Pour toute mesure $\mu \in \ProbSp(\R^d)$ et toute fonction test $f \in \Sch(\R^d)$, on a la formule de Parseval :
+\begin{equation}
+  \int_{\R^d} f(x)\dd\mu(x) = \frac{1}{(2\pi)^d} \int_{\R^d} \widehat{f}(\xi)\,\Phi_\mu(\xi)\dd\xi.
+\end{equation}
+En particulier, l'application $\mu \mapsto \Phi_\mu$ est injective sur $\ProbSp(\R^d)$.
+\end{lemma}
+
+\begin{proof}
+Soit $G_\varepsilon(x) = (2\pi\varepsilon^2)^{-d/2} e^{-|x|^2/(2\varepsilon^2)}$ le noyau gaussien d'approximation de l'unité. La mesure régularisée $\mu_\varepsilon = \mu \conv G_\varepsilon$ a pour fonction caractéristique $\Phi_{\mu_\varepsilon}(\xi) = \Phi_\mu(\xi)\,e^{-\varepsilon^2|\xi|^2/2} \in L^1(\R^d)$, ce qui autorise à inverser $\mu_\varepsilon$ par Fourier : par le théorème de Fubini--Lebesgue et la formule d'inversion de la gaussienne~\cite[Prop.~7.1.3]{chemin2017}, la densité de $\mu_\varepsilon$ vaut
+\[
+  p_\varepsilon(x) = \int_{\R^d} G_\varepsilon(x - y)\dd\mu(y)
+  = \frac{1}{(2\pi)^d}\int_{\R^d} e^{-i\langle \xi, x\rangle}\,\Phi_\mu(\xi)\,e^{-\varepsilon^2|\xi|^2/2}\dd\xi.
+\]
+En intégrant contre $f \in \Sch(\R^d)$ et en appliquant de nouveau Fubini (licite car $|f(x)\Phi_\mu(\xi)e^{-\varepsilon^2|\xi|^2/2}| \in L^1(\R^d\times\R^d)$), il vient
+\[
+  \int_{\R^d} f(x)\dd(\mu \conv G_\varepsilon)(x)
+  = \frac{1}{(2\pi)^d}\int_{\R^d} \widehat{f}(\xi)\,\Phi_\mu(\xi)\,e^{-\varepsilon^2|\xi|^2/2}\dd\xi.
+\]
+Lorsque $\varepsilon \to 0$, le membre de gauche converge vers $\int_{\R^d} f\dd\mu$ (puisque $\mu \conv G_\varepsilon \narrow \mu$ par Slutsky / approximation de l'unité), tandis que le membre de droite converge vers $(2\pi)^{-d}\int \widehat{f}(\xi)\Phi_\mu(\xi)\dd\xi$ par convergence dominée (car $|\widehat{f}\Phi_\mu| \le |\widehat{f}| \in L^1(\R^d)$). Si $\Phi_\mu = \Phi_\nu$, alors $\int f\dd\mu = \int f\dd\nu$ pour toute $f \in \Sch(\R^d)$, donc pour toute $f \in C_0(\R^d)$ par densité, d'où $\mu = \nu$.
+\end{proof}
+
+\begin{remark}[Dualité régularisation $\leftrightarrow$ amortissement spectral]
+La démonstration précédente met en lumière la symétrie exacte entre l'espace physique et l'espace fréquentiel~\cite[Thm.~8.2.5]{chemin2017} : \emph{convoler $\mu$ par $G_\varepsilon$ en espace revient à multiplier $\Phi_\mu(\xi)$ par le facteur d'amortissement $e^{-\varepsilon^2|\xi|^2/2}$ en fréquence}, forçant ainsi l'intégrabilité de $\Phi_{\mu_\varepsilon}$ même si $\Phi_\mu \notin L^1$ !
+\end{remark}
+
+\begin{lemma}[Inégalité de troncature et contrôle de la tension par $\Phi_\mu$ en $0$]
+\label{lem:truncation}
+Pour toute mesure $\mu \in \ProbSp(\R)$ et tout $u > 0$,
+\begin{equation}
+  \mu\!\left(\left\{x \in \R : |x| > \frac{2}{u}\right\}\right) \le \frac{1}{u}\int_{-u}^{u} \big(1 - \operatorname{Re}\Phi_\mu(t)\big)\dd t.
+\end{equation}
+En dimension $d \ge 1$, en notant $\mu^{(j)}$ la $j$-ième loi marginale de $\mu$ (de fonction caractéristique $t \mapsto \Phi_\mu(t e_j)$), on obtient par sous-additivité :
+\begin{equation}
+  \mu\!\left(\R^d \setminus \left[-\frac{2}{u}, \frac{2}{u}\right]^d\right)
+  \le \sum_{j=1}^d \frac{1}{u}\int_{-u}^{u} \big(1 - \operatorname{Re}\Phi_\mu(t e_j)\big)\dd t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+En dimension $d=1$, par le théorème de Fubini--Tonelli (puisque $1 - \cos(tx) \ge 0$),
+\[
+  \frac{1}{u}\int_{-u}^{u} \big(1 - \operatorname{Re}\Phi_\mu(t)\big)\dd t
+  = \int_{\R} \left(\frac{1}{u}\int_{-u}^{u} (1 - \cos(tx))\dd t\right)\dd\mu(x)
+  = 2\int_{\R} \left(1 - \frac{\sin(ux)}{ux}\right)\dd\mu(x).
+\]
+Or, pour $|ux| > 2$, on a $\frac{\sin(ux)}{ux} \le \frac{1}{|ux|} < \frac{1}{2}$, donc $2\big(1 - \frac{\sin(ux)}{ux}\big) \ge 1$. L'intégrande étant positive partout, l'intégrale majore $\mu(|x| > 2/u)$. Le cas multidimensionnel suit immédiatement de l'inclusion $\R^d \setminus [-2/u, 2/u]^d = \bigcup_{j=1}^d \{|x_j| > 2/u\}$.
+\end{proof}
+
+\begin{theorem}[Continuité de Paul Lévy]
+\label{thm:paul_levy}
+Soit $(\mu_n)_{n \ge 1}$ une suite de mesures de probabilité sur $\R^d$.
+\begin{enumerate}[label=(\roman*)]
+  \item Si $\mu_n \narrow \mu \in \ProbSp(\R^d)$, alors $\Phi_{\mu_n}(\xi) \to \Phi_\mu(\xi)$ pour tout $\xi \in \R^d$.
+  \item Réciproquement, si $\Phi_{\mu_n}(\xi)$ converge simplement vers une fonction $\Phi(\xi)$ pour tout $\xi \in \R^d$, et si $\Phi$ est \textbf{continue en $0$}, alors il existe une unique $\mu \in \ProbSp(\R^d)$ telle que $\Phi = \Phi_\mu$ et $\mu_n \narrow \mu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Le point~(i) est immédiat puisque $x \mapsto e^{i\langle \xi, x\rangle}$ a ses parties réelle et imaginaire dans $C_b(\R^d)$.
+Pour~(ii), observons d'abord que $\Phi(0) = \lim_n \Phi_{\mu_n}(0) = 1$. Fixons $\eta > 0$. Par continuité de $\Phi$ en $0$, il existe $u > 0$ tel que $|1 - \operatorname{Re}\Phi(te_j)| \le \frac{\eta}{4d}$ pour tout $t \in [-u, u]$ et tout $j \in \{1,\dots,d\}$. Comme $|1 - \operatorname{Re}\Phi_{\mu_n}(te_j)| \le 2$, le théorème de convergence dominée donne
+\[
+  \lim_{n\to\infty} \sum_{j=1}^d \frac{1}{u}\int_{-u}^{u} \big(1 - \operatorname{Re}\Phi_{\mu_n}(te_j)\big)\dd t
+  = \sum_{j=1}^d \frac{1}{u}\int_{-u}^{u} \big(1 - \operatorname{Re}\Phi(te_j)\big)\dd t \le \frac{\eta}{2}.
+\]
+D'après le lemme~\ref{lem:truncation}, il existe $N$ tel que $\mu_n(\R^d \setminus [-2/u, 2/u]^d) \le \eta$ pour tout $n \ge N$. En agrandissant le compact pour couvrir le nombre fini de mesures $\mu_1,\dots,\mu_{N-1}$, on conclut que la suite $(\mu_n)$ est \textbf{tendue}.
+
+Par le théorème de Prokhorov (théorème~\ref{thm:prokhorov}), toute sous-suite de $(\mu_n)$ possède une sous-sous-suite $(\mu_{\psi(n)})$ convergeant étroitement vers une probabilité $\mu \in \ProbSp(\R^d)$. D'après~(i), $\Phi_\mu(\xi) = \lim_n \Phi_{\mu_{\psi(n)}}(\xi) = \Phi(\xi)$ pour tout $\xi \in \R^d$. Par le lemme~\ref{lem:parseval_measures} (injectivité de $\mu \mapsto \Phi_\mu$), cette valeur d'adhérence $\mu$ est \emph{unique} et indépendante de la sous-suite extraite. Enfin, dans un espace de suites où toute sous-suite admet une sous-sous-suite convergeant vers la même limite (ici pour chaque $\int f\dd\mu_n$, $f \in C_b(\R^d)$), la suite entière converge : $\mu_n \narrow \mu$.
+\end{proof}
+
+\subsection{Divagation harmonique I : la mesure de Cantor et la faillite de Riemann--Lebesgue}
+
+L'espace $\ProbSp(\R)$ recèle des mesures qui ne sont ni discrètes ni absolument continues par rapport à Lebesgue. L'exemple emblématique est la \textbf{mesure singulière continue de Cantor} $\mu_C$, loi de la série aléatoire dyadique en base~$3$ :
+\begin{equation}
+  X = \sum_{k=1}^{\infty} \frac{2\varepsilon_k}{3^k}, \qquad (\varepsilon_k)_{k\ge 1} \;\text{i.i.d. de loi}\;\mathcal{B}\!\left(\frac{1}{2}\right).
+\end{equation}
+Son support est l'ensemble triadique de Cantor $\mathcal{C} \subset [0, 1]$, de mesure de Lebesgue nulle ($\mathrm{Leb}(\mathcal{C}) = 0$) et de dimension de Hausdorff $\frac{\ln 2}{\ln 3} \approx 0{,}6309$. Sa fonction de répartition est le célèbre \emph{escalier du diable} (continue partout, donc $\mu_C$ est sans atome, et constante sur chaque tiers médian retiré). Ses deux premiers moments valent exactement $\E[X] = \sum_{k\ge 1} 3^{-k} = \frac{1}{2}$ et $\Var(X) = \sum_{k\ge 1} 9^{-k} = \frac{1}{8}$.
+
+Par indépendance des $\varepsilon_k$ et continuité en loi des sommes partielles $X_m = \sum_{k=1}^m \frac{2\varepsilon_k}{3^k} \xrightarrow{\text{p.s.}} X$, la fonction caractéristique de $\mu_C$ s'écrit comme un produit infini :
+\begin{equation}
+  \Phi_{\mu_C}(t) = \prod_{k=1}^{\infty} \frac{1 + e^{2it/3^k}}{2} = e^{it/2}\prod_{k=1}^{\infty} \cos\!\left(\frac{t}{3^k}\right).
+\end{equation}
+Ce produit satisfait l'équation fonctionnelle autosimilaire $\Phi_{\mu_C}(3t) = e^{it}\cos(t)\,\Phi_{\mu_C}(t)$. En évaluant en $t_m = \pi \cdot 3^m$ ($m \in \N$), tous les facteurs $|\cos(\pi \cdot 3^{m-k})|$ pour $1 \le k \le m$ valent~$1$, d'où l'invariance exacte :
+\begin{equation}
+  \forall m \in \N, \qquad \big|\Phi_{\mu_C}(\pi \cdot 3^m)\big| = \big|\Phi_{\mu_C}(\pi)\big| = \prod_{j=1}^{\infty} \left|\cos\!\left(\frac{\pi}{3^j}\right)\right| \approx 0{,}466275 > 0.
+\end{equation}
+Ce résultat offre une démonstration spectaculaire par analyse harmonique que \textbf{$\mu_C$ n'admet pas de densité dans $L^1(\R)$} : si $\mu_C = f\dd x$ avec $f \in L^1(\R)$, le lemme de Riemann--Lebesgue imposerait $\lim_{|t|\to\infty} \Phi_{\mu_C}(t) = 0$, en contradiction avec $\limsup_{|t|\to\infty} |\Phi_{\mu_C}(t)| \ge 0{,}466275$. En revanche, la régularisation par l'approximation de l'unité gaussienne $\mu_C \conv G_\varepsilon \in C^\infty(\R)$ amortit exponentiellement le spectre en $e^{-\varepsilon^2 t^2/2} \in L^1(\R)$ et dévoile, quand $\varepsilon \downarrow 0$, la hiérarchie fractale autosimilaire de la mesure (figure~\ref{fig:exp3}, panneaux~(a) et~(b)).
+
+\subsection{Divagation harmonique II : noyaux de Dirichlet et de Fejér sur le tore $\T$}
+
+En lien direct avec les séances~15 et~16 du cours d'analyse fonctionnelle sur les séries de Fourier (espace $L^p(\T)$, $\T = \R/2\pi\Z$), comparons deux familles de noyaux trigonométriques d'intégrale unité :
+\begin{equation}
+  D_N(\theta) = \sum_{k=-N}^{N} e^{ik\theta} = \frac{\sin\big((N+\tfrac{1}{2})\theta\big)}{\sin(\theta/2)},
+  \qquad
+  K_N(\theta) = \frac{1}{N+1}\sum_{n=0}^{N} D_n(\theta) = \frac{1}{N+1}\left(\frac{\sin\big(\tfrac{N+1}{2}\theta\big)}{\sin(\theta/2)}\right)^2.
+\end{equation}
+La différence fondamentale est de nature \textbf{probabiliste} :
+\begin{itemize}[itemsep=2pt]
+  \item Le \textbf{noyau de Fejér} $K_N$ est \emph{positif} et de masse $\frac{1}{2\pi}\int_{-\pi}^\pi K_N(\theta)\dd\theta = 1$. La mesure $\frac{1}{2\pi}K_N(\theta)\dd\theta$ est donc une véritable \emph{approximation de l'unité probabiliste} sur $\T$, convergeant en loi vers $\delta_0$ ! Il en découle immédiatement la convergence uniforme des moyennes de Cesàro $\sigma_N(f) = \frac{1}{2\pi} K_N \conv f \to f$ pour toute $f \in C(\T)$, l'absence totale de dépassement (principe du maximum : $\|\sigma_N(f)\|_\infty \le \|f\|_\infty$), ainsi que la preuve classique du \emph{théorème de Herglotz--Bochner} (caractérisation des suites de type positif comme coefficients de Fourier de mesures positives sur $\T$, car les sommes de Fejér d'une fonction de type positif sont positives !).
+  \item Le \textbf{noyau de Dirichlet} $D_N$ change de signe et sa norme $L^1$ (constante de Lebesgue) diverge logarithmiquement : $L_N \coloneqq \frac{1}{2\pi}\int_{-\pi}^{\pi} |D_N(\theta)|\dd\theta = \frac{4}{\pi^2}\ln N + O(1) \to +\infty$ (numériquement : $L_5 = 1{,}961$, $L_{15} = 2{,}381$, $L_{25} = 2{,}583$, $L_{50} = 2{,}860$). Par le théorème de Banach--Steinhaus~\cite[Thm.~3.3.2]{chemin2017}, cette explosion implique l'existence de fonctions continues dont la série de Fourier diverge en $0$, et provoque le \emph{phénomène de Gibbs} sur les discontinuités : sur l'onde carrée $\mathrm{sgn}(\sin\theta)$ (saut d'amplitude~$2$), $S_{25}$ présente un dépassement de $0{,}1794$ (soit $8{,}97\%$ du saut, conforme à la constante de Wilbraham--Gibbs $\approx 8{,}95\%$), tandis que la moyenne de Fejér $\sigma_{25}$ reste strictement bornée par $0{,}9755 \le 1$ (figure~\ref{fig:exp3}(c)).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_cantor_and_fejer.pdf}
+  \caption{\textbf{Analyse harmonique des mesures singulières et noyaux sur $\T$.} (a) Densités $C^\infty$ régularisées $\mu_C \conv G_\varepsilon$ révélant la structure fractale de Cantor. (b) Module $|\Phi_{\mu_C}(t)|$ présentant des récurrences exactes à $0{,}4663$ aux fréquences $t_m = \pi 3^m$ (échec de Riemann--Lebesgue), amorties en $L^1$ par la convolution gaussienne. (c) Sur $\T$, le noyau de Fejér (probabiliste, $K_{25}\ge 0$) supprime totalement le phénomène de Gibbs du noyau de Dirichlet $S_{25}$.}
+  \label{fig:exp3}
+\end{figure}

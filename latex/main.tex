@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+
+% Compatibilité universelle : pdflatex, xelatex, lualatex et tectonic
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[french]{babel}
+\addto\captionsfrench{\def\tablename{Tableau}}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{mathrsfs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% Mise en page académique soignée
+\geometry{left=2.3cm, right=2.3cm, top=2.4cm, bottom=2.4cm, headheight=14pt}
+\graphicspath{{../figures/}}
+
+% Palette de couleurs sobres
+\definecolor{NavyBlue}{HTML}{1B4965}
+\definecolor{Crimson}{HTML}{A4161A}
+\definecolor{TealDark}{HTML}{1D6F66}
+\definecolor{SoftBg}{HTML}{F5F8FA}
+\definecolor{WarmBg}{HTML}{FDF8F5}
+\definecolor{RuleGray}{HTML}{D0D7DE}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=NavyBlue,
+  citecolor=TealDark,
+  urlcolor=NavyBlue,
+  plainpages=false,
+  pdfpagelabels=true,
+  pdftitle={Approximations de l'unité, Dualité Faible-* et Convergence en Loi},
+  pdfauthor={Amine EL MIR}
+}
+
+\captionsetup{
+  font=small,
+  labelfont={bf, color=NavyBlue},
+  margin=0.4cm
+}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{Analyse Fonctionnelle \& Probabilités Approfondies}}
+\rhead{\small\textit{Approximations de l'unité et convergence en loi}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Environnements mathématiques encadrés avec élégance
+\theoremstyle{plain}
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\newtheorem{example}[theorem]{Exemple}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\tcolorboxenvironment{theorem}{
+  breakable,
+  enhanced,
+  colback=SoftBg,
+  colframe=NavyBlue,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=8pt
+}
+
+\tcolorboxenvironment{proposition}{
+  breakable,
+  enhanced,
+  colback=SoftBg,
+  colframe=TealDark,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=8pt
+}
+
+\tcolorboxenvironment{definition}{
+  breakable,
+  enhanced,
+  colback=WarmBg,
+  colframe=Crimson,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=8pt, after skip=8pt
+}
+
+% Commandes mathématiques usuelles
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Sch}{\mathcal{S}}
+\newcommand{\Dtest}{\mathcal{D}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\ProbSp}{\mathcal{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\conv}{\star}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+\newcommand{\dk}{d_{\mathrm{K}}}
+\newcommand{\mmd}{\mathrm{MMD}_{H^1}}
+\newcommand{\weakstar}{\rightharpoonup^{\star}}
+\newcommand{\narrow}{\Longrightarrow}
+\newcommand{\vague}{\xrightarrow{\mathrm{vague}}}
+\newcommand{\lawconv}{\xrightarrow{\mathcal{L}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\MISE}{\operatorname{MISE}}
+
+\begin{document}
+
+% Page de titre académique
+\begin{titlepage}
+  \pagenumbering{roman}
+  \centering
+  \vspace*{0.8cm}
+  {\small\scshape\color{NavyBlue} Sorbonne Université --- Master 1 Mathématiques et Applications}\\[0.25cm]
+  {\footnotesize\color{gray} Passerelle entre les UE MU4MA005 (Bases d'Analyse Fonctionnelle)\\ et MU4MA011 / UM4MA311 (Probabilités Approfondies)}\\[1.2cm]
+
+  \rule{\linewidth}{1.2pt}\\[0.55cm]
+  {\LARGE\bfseries\color{NavyBlue} Approximations de l'unité, Dualité Faible-$\star$\\[0.25cm] et Convergence en Loi}\\[0.45cm]
+  {\large\itshape De la masse de Dirac et du théorème de continuité de Paul Lévy\\
+  au Théorème Central Limite opératoriel de Trotter, au transport optimal\\
+  et à l'estimation non paramétrique de Parzen--Rosenblatt}\\[0.45cm]
+  \rule{\linewidth}{1.2pt}\\[1.1cm]
+
+  {\large\bfseries Amine EL MIR}\\[0.2cm]
+  {\small Projet de synthèse mathématique et d'expérimentation numérique}\\[1.2cm]
+
+  \begin{tcolorbox}[colback=SoftBg, colframe=RuleGray, boxrule=0.6pt, arc=3pt, left=12pt, right=12pt, top=10pt, bottom=10pt]
+    \small\textbf{Résumé.}
+    En analyse fonctionnelle, les \emph{approximations de l'unité} $(\varphi_\varepsilon)_{\varepsilon>0}$ servent à régulariser les fonctions de $L^p(\R^d)$ par convolution et à établir la densité de $\Dtest(\R^d)$ ; en probabilités approfondies, la \emph{convergence en loi} caractérise l'évolution asymptotique des lois de variables aléatoires, culminant dans le théorème de continuité de Paul Lévy et le Théorème Central Limite. Ce mémoire explore le lien structural profond qui unit ces deux notions. Nous montrons comment la non-fermeture faible-$\star$ de $L^1(\R^d)$ dans le dual de $C_0(\R^d)$ (où $\varphi_\varepsilon \weakstar \delta_0$) ouvre directement sur la distinction entre convergence vague et convergence étroite, éclairée par la compacité faible-$\star$ et le théorème de Prokhorov. En exploitant l'approximation de l'unité gaussienne et les distributions tempérées $\Sch'(\R^d)$, nous donnons ensuite une preuve complète du théorème de continuité de Paul Lévy --- admis dans le cours de M1 --- avant de divaguer vers la mesure fractale de Cantor (échec du lemme de Riemann--Lebesgue), les noyaux de Dirichlet et de Fejér sur le tore, la démonstration purement opératorielle du TCL due à Trotter (1959) et les polynômes de Bernstein. Enfin, nous comparons la hiérarchie des métriques de probabilités ($\dtv$, $\dk$, Wasserstein $W_1, W_2$ et la norme duale de Sobolev $\mmd$ associée au noyau de Laplace de l'opérateur $\mathrm{Id}-\Delta$), puis relions l'estimation à noyau de Parzen--Rosenblatt ($\widehat{\mu}_n \conv K_{h_n}$) et l'espérance conditionnelle dyadique (martingale de Haar). Chaque théorème est confronté à des expériences numériques reproductibles en Python.
+  \end{tcolorbox}
+
+  \vfill
+  {\small Code source, tests unitaires et figures reproductibles disponibles dans le dépôt du projet.\\
+  Compilé en \LaTeX{} --- \today}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\tableofcontents
+\newpage
+
+% Inclusion modulaire des 6 chapitres
+\input{sections/01_mollifiers_weak_star}
+\input{sections/02_prokhorov_vague_narrow}
+\input{sections/03_fourier_levy_cantor}
+\input{sections/04_trotter_clt_bernstein}
+\input{sections/05_metrics_wasserstein_mmd}
+\input{sections/06_kde_haar_martingale}
+
+\section*{Conclusion et perspectives}
+\addcontentsline{toc}{section}{Conclusion et perspectives}
+
+Au fil de ce parcours entre les cours \emph{Bases d'Analyse Fonctionnelle}~\cite{chemin2017} et \emph{Probabilités Approfondies}~\cite{levy2024}, une même idée directrice s'est imposée : \emph{l'approximation de l'unité est l'interface privilégiée entre la régularité forte de l'analyse et la convergence faible des probabilités}. Ce que l'analyste lit comme la non-réflexivité de $L^1$ ($\varphi_\varepsilon \weakstar \delta_0 \notin L^1$), le probabiliste le lit comme la convergence en loi $\varepsilon Z \lawconv 0$ ; ce que l'analyste utilise pour inverser la transformée de Fourier (le noyau gaussien $G_\varepsilon$) fournit au probabiliste la clé de l'unicité et du théorème de continuité de Paul Lévy ; et le lissage d'une loi discrète ou empirique par $K_h$ réconcilie topologie faible et topologie forte ($L^1$ ou $L^2$), que ce soit dans le théorème central limite lissé ou dans l'estimateur de Parzen--Rosenblatt.
+
+De nombreuses prolongations naturelles s'ouvrent dans la suite du Master 2 (probabilités, finance stochastique et analyse des EDP) : la méthode de Stein et l'interpolation par le semi-groupe d'Ornstein--Uhlenbeck pour obtenir des bornes de Berry--Esseen non asymptotiques en grande dimension, les inégalités fonctionnelles (Poincaré, Sobolev logarithmique et transport--entropie de Talagrand), le calcul de Malliavin comme intégration par parties sur l'espace de Wiener (régularisation par le bruit), ou encore les flots de gradient de Wasserstein interprétant l'équation de la chaleur $\partial_t \rho = \frac{1}{2}\Delta \rho$ comme la descente de gradient la plus raide de l'entropie de Boltzmann dans $(\ProbSp_2(\R^d), W_2)$~\cite{villani2009}.
+
+\newpage
+\addcontentsline{toc}{section}{Références}
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

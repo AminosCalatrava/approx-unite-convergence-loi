@@ -1,0 +1,99 @@
+\section{La méthode des opérateurs de Trotter : une preuve fonctionnelle du TCL sans Fourier}
+\label{sec:trotter_clt}
+
+Le Théorème Central Limite~\cite[Thm.~6.8]{levy2024} est traditionnellement prouvé par la fonction caractéristique et le théorème de Paul Lévy. Or, en 1959, Hale~F.~Trotter~\cite{trotter1959} a imaginé une démonstration purement \emph{fonctionnelle}, n'utilisant que des opérateurs bornés contractants sur l'espace de Banach $(C_0(\R), \|\cdot\|_\infty)$~\cite[Chap.~2]{chemin2017}, la formule de Taylor et la densité de $\Dtest(\R)$ (via les approximations de l'unité) ! Cette approche est le point d'entrée vers les semi-groupes de Markov, la méthode de Lindeberg et la méthode de Stein.
+
+\subsection{Opérateurs de convolution sur $C_0(\R)$ et semi-groupe de la chaleur}
+
+\begin{definition}[Opérateur de transition par convolution]
+À toute loi de probabilité $\mu \in \ProbSp(\R)$ (loi d'une variable aléatoire $X$), on associe l'opérateur linéaire $T_\mu : C_0(\R) \to C_0(\R)$ défini par
+\begin{equation}
+  (T_\mu f)(x) \coloneqq \E\big[f(x + X)\big] = \int_{\R} f(x + y)\dd\mu(y) = (\check{\mu} \conv f)(x), \qquad x \in \R.
+\end{equation}
+\end{definition}
+
+Les propriétés algébriques et métriques de $T_\mu$ sont immédiates mais décisives :
+\begin{enumerate}[label=(\roman*), itemsep=2pt]
+  \item \textbf{Contraction} : $\|T_\mu f\|_\infty \le \|f\|_\infty$, donc $T_\mu \in \mathcal{L}(C_0(\R))$ avec $\|T_\mu\|_{\mathcal{L}(C_0)} = 1$.
+  \item \textbf{Morphisme de convolution} : pour deux lois $\mu, \nu \in \ProbSp(\R)$ (somme de variables indépendantes $X + Y$), le théorème de Fubini donne $T_{\mu \conv \nu} = T_\mu \circ T_\nu = T_\nu \circ T_\mu$. En particulier, si $S_n = X_1 + \dots + X_n$ avec $X_k$ i.i.d. de loi $\mu$, alors $T_{\mathrm{Law}(S_n)} = (T_\mu)^n$ --- ce qui n'est autre que la puissance $n$-ième du noyau de transition de la marche aléatoire~\cite[Chap.~3, §2]{levy2024} !
+  \item \textbf{Semi-groupe de la chaleur} : pour $\mu_t = \mathcal{N}(0, t)$ ($t > 0$), l'opérateur $P_t f \coloneqq T_{\mathcal{N}(0,t)} f = G_{\sqrt{t}} \conv f$ forme un semi-groupe fortement continu de contractions sur $C_0(\R)$ : $P_{t+s} = P_t P_s$, $\lim_{t \downarrow 0} \|P_t f - f\|_\infty = 0$ (approximation de l'unité !), et son générateur infinitésimal sur $C_0^2(\R)$ est le demi-laplacien $\lim_{t \downarrow 0} \frac{P_t f - f}{t} = \frac{1}{2} f''$.
+\end{enumerate}
+
+\newpage
+\subsection{Preuve opératorielle de Trotter--Lindeberg du Théorème Central Limite}
+
+\begin{theorem}[TCL opératoriel de Trotter--Lindeberg~\cite{trotter1959}]
+\label{thm:trotter_clt}
+Soit $(X_k)_{k\ge 1}$ une suite de variables aléatoires réelles i.i.d. centrées réduites ($\E[X_1]=0$, $\E[X_1^2]=1$), et posons $S_n \coloneqq \frac{1}{\sqrt{n}}\sum_{k=1}^n X_k$ et $G \sim \mathcal{N}(0,1)$.
+\begin{enumerate}[label=(\roman*)]
+  \item Pour toute $f \in C_0(\R)$, $\lim_{n\to\infty} \|T_{S_n} f - T_G f\|_\infty = 0$. En évaluant en $x = 0$, on obtient $\E[f(S_n)] \to \E[f(G)]$, donc $S_n \lawconv \mathcal{N}(0,1)$.
+  \item \textbf{Version quantitative} : si de plus $\rho_3 \coloneqq \E[|X_1|^3] < \infty$, alors pour toute $f \in C_0^3(\R)$,
+  \begin{equation}
+    \|T_{S_n} f - T_G f\|_\infty \le \frac{\|f'''\|_\infty}{6\sqrt{n}}\,\Big(\E[|X_1|^3] + \E[|G|^3]\Big), \qquad \text{avec}\; \E[|G|^3] = 2\sqrt{\frac{2}{\pi}}.
+  \end{equation}
+  Si de surcroît $\E[X_1^3] = 0$ (loi symétrique) et $\E[X_1^4] < \infty$, alors pour $f \in C_0^4(\R)$ la vitesse s'accélère en $O(n^{-1})$ : $\|T_{S_n} f - T_G f\|_\infty \le \frac{\|f^{(4)}\|_\infty}{24\,n}(\E[X_1^4] + 3)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Notons $\mu_n \coloneqq \mathrm{Law}(X_1/\sqrt{n})$ et $\gamma_n \coloneqq \mathcal{N}(0, 1/n)$. Par stabilité par addition de la loi normale, $G \stackrel{\mathcal{L}}{=} \frac{1}{\sqrt{n}}\sum_{k=1}^n Z_k$ ($Z_k \sim \mathcal{N}(0,1)$ i.i.d.), de sorte que $T_{S_n} = T_{\mu_n}^n$ et $T_G = T_{\gamma_n}^n$.
+
+\emph{Étape 1 (Télescopage d'opérateurs contractants).} Comme $T_{\mu_n}$ et $T_{\gamma_n}$ commutent et sont de norme~$\le 1$, l'identité algébrique $A^n - B^n = \sum_{j=0}^{n-1} A^j (A - B) B^{n-1-j}$ donne immédiatement, pour toute $f \in C_0(\R)$ :
+\begin{equation}
+  \|T_{S_n} f - T_G f\|_\infty
+  = \left\|\sum_{j=0}^{n-1} T_{\mu_n}^j (T_{\mu_n} - T_{\gamma_n}) T_{\gamma_n}^{n-1-j} f\right\|_\infty
+  \le n\,\big\|(T_{\mu_n} - T_{\gamma_n}) f\big\|_\infty.
+\end{equation}
+
+\emph{Étape 2 (Développement de Taylor sur $C_0^3(\R)$).} Supposons d'abord $f \in C_0^3(\R)$. Pour tout $x \in \R$ et toute variable $Y$ de variance $1/n$ et de moyenne nulle, la formule de Taylor à l'ordre~$2$ donne
+\[
+  f(x + Y) = f(x) + f'(x)Y + \frac{1}{2}f''(x)Y^2 + R_2(x, Y).
+\]
+En prenant l'espérance pour $Y = X_1/\sqrt{n}$ et $Y = Z_1/\sqrt{n}$, les trois premiers termes sont \emph{strictement identiques} (car $\E[Y]=0$ et $\E[Y^2]=1/n$), donc :
+\[
+  (T_{\mu_n} f - T_{\gamma_n} f)(x) = \E\!\left[R_2\!\left(x, \frac{X_1}{\sqrt{n}}\right)\right] - \E\!\left[R_2\!\left(x, \frac{Z_1}{\sqrt{n}}\right)\right].
+\]
+Si $\E[|X_1|^3] < \infty$, la majoration $|R_2(x, y)| \le \frac{1}{6}\|f'''\|_\infty |y|^3$ donne directement
+\[
+  n\,\|(T_{\mu_n} - T_{\gamma_n}) f\|_\infty \le n \cdot \frac{\|f'''\|_\infty}{6 n^{3/2}}\big(\E[|X_1|^3] + \E[|G|^3]\big) = \frac{\|f'''\|_\infty}{6\sqrt{n}}\big(\E[|X_1|^3] + \E[|G|^3]\big),
+\]
+ce qui démontre~(ii) (et un développement à l'ordre~$4$ lorsque $\E[X_1^3] = 0$ fournit la borne en $O(n^{-1})$).
+
+Si l'on suppose seulement $\E[X_1^2] < \infty$, on utilise le double majorant
+\[
+  |R_2(x,y)| \le \min\!\left(\|f''\|_\infty\, y^2,\;\frac{1}{6}\|f'''\|_\infty\, |y|^3\right).
+\]
+Pour tout $\delta > 0$, en découpant selon $\{|Y| \le \delta\}$ et $\{|Y| > \delta\}$, on obtient
+\[
+  n\,\E\big[|R_2(x, X_1/\sqrt{n})|\big]
+  \le \frac{\|f'''\|_\infty}{6}\,\delta\,\E[X_1^2] + \|f''\|_\infty\,\E\big[X_1^2 \ind_{\{|X_1| > \delta\sqrt{n}\}}\big].
+\]
+Le second terme tend vers~$0$ quand $n\to\infty$ par convergence dominée (car $X_1^2 \in L^1$), et $\delta > 0$ étant arbitraire, on obtient $n\|(T_{\mu_n} - T_{\gamma_n})f\|_\infty \to 0$.
+
+\emph{Étape 3 (Densité par approximation de l'unité).} Pour une fonction générale $f \in C_0(\R)$ et $\eta > 0$, l'approximation de l'unité fournit $g \in \Dtest(\R) \subset C_0^3(\R)$ telle que $\|f - g\|_\infty \le \eta$. Par contractivité de $T_{S_n}$ et $T_G$,
+\[
+  \|T_{S_n} f - T_G f\|_\infty \le \|T_{S_n}(f-g)\|_\infty + \|T_{S_n}g - T_G g\|_\infty + \|T_G(g-f)\|_\infty \le 2\eta + \|T_{S_n}g - T_G g\|_\infty,
+\]
+ce qui entraîne $\limsup_{n\to\infty} \|T_{S_n}f - T_G f\|_\infty \le 2\eta$ pour tout $\eta > 0$. La convergence en loi $S_n \lawconv G$ découle alors du lemme~\ref{lem:vague_to_narrow} en évaluant en $x = 0$.
+\end{proof}
+
+\subsection{TCL discret, lissage gaussien en variation totale et opérateurs de Bernstein}
+
+Pour une marche aléatoire de Rademacher $S_n = \frac{1}{\sqrt{n}}\sum_{k=1}^n \varepsilon_k$ ($\Prob(\varepsilon_k = \pm 1) = \frac{1}{2}$), la loi de $S_n$ reste purement atomique pour tout $n$, donc $\dtv(\mathrm{Law}(S_n), \mathcal{N}(0,1)) = 1$ constamment ! En revanche, la régularisation par une approximation de l'unité gaussienne $G_\varepsilon$ (c'est-à-dire l'ajout d'un bruit gaussien indépendant $\varepsilon N$) fait immédiatement tomber la distance en variation totale vers~$0$ : en effet, les densités $(p_{S_n} \conv G_\varepsilon)(x) = \E[G_\varepsilon(x - S_n)]$ convergent ponctuellement vers $(G_1 \conv G_\varepsilon)(x) = G_{\sqrt{1+\varepsilon^2}}(x)$ par convergence en loi (car $G_\varepsilon \in C_b$), d'où $\dtv(\mathrm{Law}(S_n) \conv G_\varepsilon, \mathcal{N}(0, 1+\varepsilon^2)) \to 0$ par le \textbf{lemme de Scheffé} (théorème~\ref{thm:scheffe}) ! C'est exactement ce principe de lissage qui permet de passer de la borne lisse de Trotter sur $C_0^3$ aux bornes de Berry--Esseen sur la distance de Kolmogorov $\dk(S_n, \mathcal{N}(0,1)) \le C_{\mathrm{BE}}\rho_3 / \sqrt{n}$ ($C_{\mathrm{BE}} = 0{,}4748$~\cite{shevtsova2011}).
+
+Enfin, on relit sous cet éclairage le \textbf{théorème de Bernstein} du cours d'analyse fonctionnelle~\cite[Thm.~2.5.1, p.~41]{chemin2017}. Pour $f \in C([0,1])$, le polynôme de Bernstein
+\begin{equation}
+  (B_n f)(x) \coloneqq \sum_{k=0}^{n} f\!\left(\frac{k}{n}\right)\binom{n}{k} x^k (1-x)^{n-k} = \E\!\left[f\!\left(\frac{Z_{n,x}}{n}\right)\right], \qquad Z_{n,x} \sim \operatorname{Bin}(n, x),
+\end{equation}
+est une \emph{approximation de l'unité non invariante par translation} : pour chaque $x \in [0,1]$, la loi de $Z_{n,x}/n$ converge en loi (et en probabilité) vers $\delta_x$ par la loi des grands nombres. La preuve de~\cite[pp.~41--43]{chemin2017} n'est autre que l'inégalité de Bienaymé--Tchebychev avec $\Var(Z_{n,x}/n) = \frac{x(1-x)}{n} \le \frac{1}{4n}$ ! Et un développement de Taylor à l'ordre~$2$ donne immédiatement le \textbf{théorème de Voronovskaya} : pour $f \in C^2([0,1])$,
+\begin{equation}
+  \lim_{n\to\infty} n\,\big((B_n f)(x) - f(x)\big) = \frac{x(1-x)}{2}\,f''(x),
+\end{equation}
+qui explique la vitesse exacte $O(n^{-1})$ pour les fonctions $C^2$ contre $O(n^{-1/2})$ pour une fonction lipschitzienne non dérivable comme $x \mapsto |x - \frac{1}{2}|$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_trotter_clt_smoothing.pdf}
+  \caption{\textbf{Méthode opératorielle de Trotter, lissage du TCL et opérateurs de Bernstein.} (a) Pour $f(x) = e^{-x^2}$, la borne de Trotter encadre l'erreur opératorielle : pente empirique $-0{,}5163$ ($O(n^{-1/2})$) pour la loi asymétrique $\mathcal{B}(0{,}2)$ centrée réduite, contre une super-convergence de pente $-1{,}0024$ ($O(n^{-1})$) pour Rademacher (3\textsuperscript{e} moment nul), tandis que $\dk$ décroît en $O(n^{-1/2})$. (b) Le lissage par $G_\varepsilon$ brise la barrière $\dtv \equiv 1$ et fait chuter la variation totale jusqu'à $2{,}06 \times 10^{-4}$ à $n=256$ ($\varepsilon = 0{,}7$). (c) Opérateurs de Bernstein : pente $-0{,}9939$ collant à l'asymptote de Voronovskaya $\frac{\pi^2}{8n}$ sur $\sin(\pi x)$ vs pente $-0{,}4975$ sur $|x-\frac{1}{2}|$.}
+  \label{fig:exp4}
+\end{figure}
